@@ -1,9 +1,3 @@
-databases:
-  - name: kwickbox-portfolio-db
-    plan: free
-    databaseName: kwickbox
-    user: kwickbox
-
 services:
   - type: web
     name: kwickbox-portfolio
@@ -25,10 +19,9 @@ services:
         value: "https://kwickbox-portfolio.onrender.com"
       - key: DJANGO_SECRET_KEY
         generateValue: true
+      # Hosted Postgres (Neon) connection string, set in the Render dashboard.
       - key: DATABASE_URL
-        fromDatabase:
-          name: kwickbox-portfolio-db
-          property: connectionString
+        sync: false
       - key: EMAIL_BACKEND
         value: django.core.mail.backends.smtp.EmailBackend
       - key: EMAIL_HOST
