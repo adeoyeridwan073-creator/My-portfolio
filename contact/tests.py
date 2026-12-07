@@ -24,7 +24,7 @@ class ContactSubmissionTests(TestCase):
         self.assertContains(response, "/static/adeoye-ridwan.jpeg")
         self.assertContains(response, 'aria-label="Social and contact links"')
         self.assertContains(response, "https://github.com/adeoyeridwan073-creator/my-repo")
-        self.assertContains(response, "https://cdn.simpleicons.org/whatsapp/25D366")
+        self.assertContains(response, "https://wa.me/message/Z6MMNN4DO3PGI1")
         self.assertContains(response, 'action="/contact/"')
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
         self.assertContains(response, "/static/portfolio.css")
@@ -90,6 +90,19 @@ class ContactSubmissionTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["recipient@gmail.com"])
         self.assertIn("A project inquiry", mail.outbox[0].body)
+
+    @override_settings(EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend", EMAIL_HOST="127.0.0.1", EMAIL_PORT=1)
+    def test_email_failure_still_saves_and_reports_success(self):
+        with self.assertLogs("contact.views", level="ERROR"):
+            response = self.client.post(
+                reverse("contact_submit"),
+                {"name": "Taylor", "email": "taylor@example.com", "message": "A project inquiry"},
+                HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+            )
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()["message"], "Thanks! Your message has been received.")
+        self.assertEqual(ContactMessage.objects.count(), 1)
 
     def test_honeypot_submission_is_acknowledged_but_not_saved(self):
         response = self.client.post(

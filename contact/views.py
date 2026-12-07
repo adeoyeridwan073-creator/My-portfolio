@@ -1,3 +1,5 @@
+import logging
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
@@ -9,6 +11,8 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .models import ContactMessage
+
+logger = logging.getLogger(__name__)
 
 
 def _form_response(request, *, message=None, error=None, status=200):
@@ -53,8 +57,19 @@ def contact_submit(request):
         message=message,
     )
 
+    # The message is already stored, so a mail outage shouldn't fail the
+    # submission (or prompt the visitor to resend). Log it and move on.
+    try:
+        _notify(contact)
+    except Exception:
+        logger.exception("Contact message %s saved, but the notification email failed.", contact.pk)
+
+    return _form_response(request, message="Thanks! Your message has been received.", status=201)
+
+
+def _notify(contact):
     send_mail(
-        subject=f"New project inquiry from {name}",
+        subject=f"New project inquiry from {contact.name}",
         message=(
             f"Name: {contact.name}\n"
             f"Email: {contact.email}\n"
@@ -66,5 +81,3 @@ def contact_submit(request):
         recipient_list=[settings.CONTACT_EMAIL_RECIPIENT],
         fail_silently=False,
     )
-
-    return _form_response(request, message="Thanks! Your message has been received.", status=201)
