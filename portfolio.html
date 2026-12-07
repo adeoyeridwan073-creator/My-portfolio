@@ -1,784 +1,327 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
-  <meta
-
-    name="viewport"
-
-    content="width=device-width, initial-scale=1.0"
-        ☀
-        aria-pressed="false"
-  >
-
-  <meta
-
-    name="description"
-
-    content="Adeoye Ridwan is the founder of Kwickbox Digital, building thoughtful, fast websites and web applications for growing businesses."
-        aria-controls="nav"
-
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Adeoye Ridwan is the founder of Kwickbox Digital, building thoughtful, fast websites and web applications for growing businesses.">
+  <meta name="theme-color" content="#1a382e">
   <title>Adeoye Ridwan | Full-Stack Developer &amp; Founder of Kwickbox</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23b84527'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='700' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-
-    rel="stylesheet"
-
-  >
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   {% load static %}
-  <link rel="stylesheet" href="{% static 'portfolio.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'portfolio.css' %}?v=5">
 </head>
 
 <body>
+  <script>
+    if (localStorage.getItem("kwickbox-theme") === "dark") document.body.classList.add("dark");
+  </script>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ================= HEADER ================= -->
-
   <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="Kwickbox Digital, founded by Adeoye Ridwan">
+        <span class="logo-icon" aria-hidden="true">K</span>
+        <span>Kwickbox Digital<span class="logo-dot">.</span></span>
+      </a>
 
-    <a href="#home" class="logo" aria-label="Kwickbox Digital, founded by Adeoye Ridwan">
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#projects">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+      </nav>
 
-      <span class="logo-icon" aria-hidden="true">K</span>
+      <div class="header-actions">
+        <a class="header-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
 
-      <span>Kwickbox Digital<span class="logo-dot">.</span></span>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
 
-    </a>
-
-    <nav class="nav" id="nav">
-
-      <a href="#projects">Work</a>
-
-      <a href="#services">Services</a>
-
-      <a href="#about">About</a>
-
-      <a href="#contact">Contact</a>
-
-    </nav>
-
-    <div class="header-actions">
-
-      <a class="header-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-
-      <button
-
-        class="theme-toggle"
-
-        id="themeToggle"
-
-        aria-label="Switch to dark mode"
-        aria-pressed="false"
-
-      >
-
-        ☀
-
-      </button>
-
-      <button
-
-        class="menu-toggle"
-
-        id="menuToggle"
-
-        aria-label="Open navigation menu"
-
-        aria-controls="nav"
-
-        aria-expanded="false"
-
-      >
-
-        ☰
-
-      </button>
-
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="nav" aria-expanded="false">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
     </div>
-
   </header>
 
-  <main>
-
-    <!-- ================= INTRODUCTION ================= -->
-
-    <section class="hero section about" id="home">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">KWICKBOX DIGITAL · WEB DESIGN &amp; DEVELOPMENT</p>
-
-        <h1>
-
-          Websites for
-
-          <span>businesses ready to grow.</span>
-
-        </h1>
-
-      </div>
-
-      <div class="about-grid">
-
-        <div class="about-text">
-
-          <p class="large-text">
-
-            Thoughtful websites and web apps that help small businesses explain what they do, earn trust, and make it easier to get in touch.
-
-          </p>
-
-          <a href="#contact" class="text-link">
-
-            Discuss a project <span aria-hidden="true">↗</span>
-
-          </a>
-
-        </div>
-
-        <figure class="about-photo">
-
-          <img
-            src="{% static 'adeoye-ridwan.jpeg' %}"
-            alt="Portrait of Adeoye Ridwan"
-            loading="eager"
-            width="700"
-            height="1024"
-          >
-
-          <figcaption><span>01 / STUDIO</span><span>Adeoye Ridwan · Founder</span></figcaption>
-
-        </figure>
-
-      </div>
-
-    </section>
+  <main id="main">
 
     <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Kwickbox Digital · Web design &amp; development</p>
 
-    <section class="section positioning" id="about">
+          <h1>Websites for <span>businesses ready to grow.</span></h1>
 
-      <div class="hero-content">
+          <p class="hero-lead">
+            Thoughtful websites and web apps that help small businesses explain what they do, earn trust, and make it easier to get in touch.
+          </p>
 
-        <span class="availability">
+          <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Discuss a project <span aria-hidden="true">↗</span></a>
+            <a href="#projects" class="btn btn-ghost">See selected work <span aria-hidden="true">↓</span></a>
+          </div>
 
-          <span class="status-dot"></span>
-
-          Independent web design &amp; development
-
-        </span>
-
-        <p class="eyebrow">
-
-          FOR GROWING BUSINESSES
-
-        </p>
-
-        <h2>
-
-          Good digital work starts with understanding
-
-          <span>the business behind it.</span>
-
-        </h2>
-
-        <p class="hero-description">
-
-          A small studio, close to the work. From the first conversation to launch, each project gets a clear direction and careful attention to the details.
-
-        </p>
-
-        <div class="hero-buttons">
-
-          <a href="#projects" class="btn btn-primary">
-
-            See selected work <span aria-hidden="true">↘</span>
-
-          </a>
-
-          <a href="#contact" class="btn btn-secondary">
-
-            Start a conversation
-
-          </a>
-
+          <ul class="hero-proof" aria-label="What every project includes">
+            <li><strong>Fast</strong> performance</li>
+            <li><strong>Responsive</strong> on every screen</li>
+            <li><strong>Accessible</strong> by default</li>
+          </ul>
         </div>
 
-        <div class="hero-meta">
-
-          <span>Fast performance</span>
-
-          <span>Responsive design</span>
-
-          <span>Accessibility focused</span>
-
-        </div>
-
+        <figure class="hero-photo">
+          <div class="hero-photo-frame">
+            <img src="{% static 'adeoye-ridwan.jpeg' %}" alt="Portrait of Adeoye Ridwan" loading="eager" width="700" height="1024">
+          </div>
+          <figcaption>
+            <span class="availability"><span class="status-dot" aria-hidden="true"></span>Taking new projects</span>
+            <span><strong>Adeoye Ridwan</strong> Founder, Kwickbox Digital</span>
+          </figcaption>
+        </figure>
       </div>
-
     </section>
 
-    <!-- ================= SKILLS ================= -->
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="section-heading">
+          <p class="eyebrow">About the studio</p>
+          <h2>Good digital work starts with understanding <span>the business behind it.</span></h2>
+        </div>
 
-    <section class="section" id="skills">
+        <div class="about-body">
+          <p class="lead">
+            Kwickbox is a small, independent studio, close to the work. From the first conversation to launch, each project gets a clear direction and careful attention to the details.
+          </p>
 
-      <div class="section-heading">
-
-        <p class="eyebrow">CAPABILITIES</p>
-
-        <h2>
-
-          One partner, from first sketch
-
-          <span>to launch.</span>
-
-        </h2>
-
+          <ul class="principles">
+            <li>
+              <span class="principle-num">01</span>
+              <div><h3>One point of contact</h3><p>You work directly with the person designing and building your site.</p></div>
+            </li>
+            <li>
+              <span class="principle-num">02</span>
+              <div><h3>Built around your goals</h3><p>Every page is shaped around what your customers need to see and do.</p></div>
+            </li>
+            <li>
+              <span class="principle-num">03</span>
+              <div><h3>Made to last</h3><p>Clean, maintainable code that's fast today and easy to grow tomorrow.</p></div>
+            </li>
+          </ul>
+        </div>
       </div>
-
-      <div class="skills-grid">
-
-        <div class="skill-card">
-
-          <span class="skill-number">01</span>
-
-          <h3>HTML</h3>
-
-          <p>Semantic, accessible and structured markup.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">02</span>
-
-          <h3>CSS</h3>
-
-          <p>Responsive layouts, animations and modern UI.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">03</span>
-
-          <h3>JavaScript</h3>
-
-          <p>Interactive experiences and dynamic functionality.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">04</span>
-
-          <h3>Django</h3>
-
-          <p>Robust backend architecture for secure web apps.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">05</span>
-
-          <h3>React</h3>
-
-          <p>Reusable component-based interfaces.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">06</span>
-
-          <h3>PostgreSQL</h3>
-
-          <p>Reliable data storage and scalable relational design.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">07</span>
-
-          <h3>Git & GitHub</h3>
-
-          <p>Version control and professional workflows.</p>
-
-        </div>
-
-        <div class="skill-card">
-
-          <span class="skill-number">08</span>
-
-          <h3>Responsive Design</h3>
-
-          <p>Beautiful experiences across every screen size.</p>
-
-        </div>
-
-      </div>
-
     </section>
 
     <!-- ================= PROJECTS ================= -->
-
     <section class="section projects" id="projects">
-
-      <div class="section-heading section-heading-row">
-
-        <div class="section-heading-text">
-
-          <p class="eyebrow">SELECTED WORK</p>
-
-          <h2>
-
-            Thoughtful work.
-
-            <span>Built to be useful.</span>
-
-          </h2>
-
-        </div>
-
-        <div class="filters">
-
-          <button class="filter active" data-filter="all" aria-pressed="true">
-
-            All
-
-          </button>
-
-          <button class="filter" data-filter="frontend" aria-pressed="false">
-
-            Frontend
-
-          </button>
-
-          <button class="filter" data-filter="fullstack" aria-pressed="false">
-
-            Full-stack
-
-          </button>
-
-          <button class="filter" data-filter="landing" aria-pressed="false">
-
-            Landing pages
-
-          </button>
-
-        </div>
-
-      </div>
-
-      <div class="projects-grid">
-
-        <article
-
-          class="project-card"
-
-          data-category="frontend"
-
-        >
-
-          <div class="project-image project-one" aria-label="Illustrative Salubata storefront preview">
-            <div class="preview-browser" aria-hidden="true">
-              <div class="preview-browser-bar"><span></span><span></span><span></span><small>salubata.store</small></div>
-              <div class="preview-storefront">
-                <header><strong>SALUBATA</strong><span>NEW ARRIVALS&nbsp;&nbsp; ABOUT&nbsp;&nbsp; BAG (0)</span></header>
-                <div class="preview-store-hero">
-                  <div><small>MADE TO MOVE</small><b>Everyday pieces,<br>made differently.</b><span>Explore collection&nbsp; ↗</span></div>
-                  <div class="preview-product"><i></i><em></em></div>
-                </div>
-                <div class="preview-store-footer"><span>Designed with purpose</span><span>01 / 04</span></div>
-              </div>
-            </div>
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Thoughtful work. <span>Built to be useful.</span></h2>
           </div>
 
-          <div class="project-content">
-
-            <div class="project-meta">
-
-              <span>Frontend</span>
-
-              <span>2026</span>
-
-            </div>
-
-            <h3>Salubata</h3>
-
-            <p>
-
-              A conversion-focused ecommerce experience
-
-              with a clean shopping journey.
-
-            </p>
-
-            <p class="project-note"><strong>Understanding:</strong> A storefront that helps customers discover and buy everyday products. <strong>Problem:</strong> A cluttered shopping journey can lose interest before checkout. <strong>Responsibility:</strong> I shaped the responsive interface and conversion path.</p>
-
-            <a href="https://e-commerce-product-page-qbkn.vercel.app" class="project-link" target="_blank" rel="noopener noreferrer">
-
-              View project →
-
-            </a>
-
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+            <button class="filter" type="button" data-filter="fullstack" aria-pressed="false">Full-stack</button>
+            <button class="filter" type="button" data-filter="landing" aria-pressed="false">Landing pages</button>
           </div>
+        </div>
 
-        </article>
+        <div class="projects-grid">
 
-        <article
-
-          class="project-card"
-
-          data-category="fullstack"
-
-        >
-
-          <div class="project-image project-two" aria-label="Illustrative KwickBook dashboard preview">
-            <div class="preview-browser" aria-hidden="true">
-              <div class="preview-browser-bar"><span></span><span></span><span></span><small>kwickbook.app / overview</small></div>
-              <div class="preview-dashboard">
-                <aside><b>K</b><i></i><i></i><i></i><i></i></aside>
-                <div class="preview-dash-main">
-                  <header><strong>Overview</strong><span>Last 30 days&nbsp;⌄</span></header>
-                  <div class="preview-stats"><div><small>WORKSPACE</small><b>Bookings</b><em>Schedule</em></div><div><small>MANAGE</small><b>Services</b><em>Customers</em></div></div>
-                  <div class="preview-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <article class="project-card project-card--salubata" data-category="frontend">
+            <div class="project-image" role="img" aria-label="Illustrative Salubata storefront preview">
+              <div class="preview-browser" aria-hidden="true">
+                <div class="preview-browser-bar"><span></span><span></span><span></span><small>salubata.store</small></div>
+                <div class="preview-storefront">
+                  <header><strong>SALUBATA</strong><span>NEW ARRIVALS&nbsp;&nbsp; ABOUT&nbsp;&nbsp; BAG (0)</span></header>
+                  <div class="preview-store-hero">
+                    <div><small>MADE TO MOVE</small><b>Everyday pieces,<br>made differently.</b><span>Explore collection&nbsp; ↗</span></div>
+                    <div class="preview-product"><i></i><em></em></div>
+                  </div>
+                  <div class="preview-store-footer"><span>Designed with purpose</span><span>01 / 04</span></div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div class="project-content">
+            <div class="project-content">
+              <div class="project-meta"><span>Frontend</span><span>2026</span></div>
+              <h3>Salubata</h3>
+              <p class="project-summary">A conversion-focused ecommerce experience with a clean shopping journey.</p>
 
-            <div class="project-meta">
+              <dl class="project-facts">
+                <div><dt>Context</dt><dd>A storefront that helps customers discover and buy everyday products.</dd></div>
+                <div><dt>Problem</dt><dd>A cluttered shopping journey can lose interest before checkout.</dd></div>
+                <div><dt>My role</dt><dd>Shaped the responsive interface and conversion path.</dd></div>
+              </dl>
 
-              <span>Full-stack</span>
-
-              <span>2026</span>
-
+              <a href="https://e-commerce-product-page-qbkn.vercel.app" class="project-link" target="_blank" rel="noopener noreferrer">View live project <span aria-hidden="true">↗</span></a>
             </div>
+          </article>
 
-            <h3>KwickBook</h3>
-
-            <p>
-
-              A modern analytics dashboard concept built around clarity and actionable information.
-
-            </p>
-
-            <p class="project-note"><strong>Understanding:</strong> A workspace for viewing bookings, services and customer activity in one place. <strong>Problem:</strong> Scattered business information makes daily decisions slower. <strong>Responsibility:</strong> I structured the dashboard experience around clarity and action.</p>
-
-          </div>
-
-        </article>
-
-        <article
-
-          class="project-card"
-
-          data-category="landing"
-
-        >
-
-          <div class="project-image project-three" aria-label="Illustrative RoadRescue NG landing-page preview">
-            <div class="preview-browser" aria-hidden="true">
-              <div class="preview-browser-bar"><span></span><span></span><span></span><small>roadrescue-ng.vercel.app</small></div>
-              <div class="preview-landing">
-                <header><strong>ROADRESCUE<span> NG</span></strong><span>HOME&nbsp;&nbsp; SERVICES&nbsp;&nbsp; GET HELP&nbsp; ↗</span></header>
-                <div class="preview-landing-copy"><small>ROADSIDE ASSISTANCE, WHEN YOU NEED IT</small><b>Help is<br><i>on the way.</i></b><span>Fast roadside support for breakdowns, towing and emergencies.</span><em>REQUEST ASSISTANCE&nbsp; ↗</em></div>
-                <div class="preview-landing-art"><i></i><i></i><i></i></div>
+          <article class="project-card project-card--kwickbook" data-category="fullstack">
+            <div class="project-image" role="img" aria-label="Illustrative KwickBook dashboard preview">
+              <div class="preview-browser" aria-hidden="true">
+                <div class="preview-browser-bar"><span></span><span></span><span></span><small>kwickbook.app / overview</small></div>
+                <div class="preview-dashboard">
+                  <aside><b>K</b><i></i><i></i><i></i><i></i></aside>
+                  <div class="preview-dash-main">
+                    <header><strong>Overview</strong><span>Last 30 days&nbsp;⌄</span></header>
+                    <div class="preview-stats"><div><small>WORKSPACE</small><b>Bookings</b><em>Schedule</em></div><div><small>MANAGE</small><b>Services</b><em>Customers</em></div></div>
+                    <div class="preview-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="project-content">
+            <div class="project-content">
+              <div class="project-meta"><span>Full-stack</span><span>2026</span></div>
+              <h3>KwickBook</h3>
+              <p class="project-summary">A modern analytics dashboard concept built around clarity and actionable information.</p>
 
-            <div class="project-meta">
+              <dl class="project-facts">
+                <div><dt>Context</dt><dd>A workspace for viewing bookings, services and customer activity in one place.</dd></div>
+                <div><dt>Problem</dt><dd>Scattered business information makes daily decisions slower.</dd></div>
+                <div><dt>My role</dt><dd>Structured the dashboard experience around clarity and action.</dd></div>
+              </dl>
 
-              <span>Landing page</span>
+              <a class="project-link" href="#contact">Discuss a similar dashboard <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
 
-              <span>2026</span>
-
+          <article class="project-card project-card--roadrescue" data-category="landing">
+            <div class="project-image" role="img" aria-label="Illustrative RoadRescue NG landing-page preview">
+              <div class="preview-browser" aria-hidden="true">
+                <div class="preview-browser-bar"><span></span><span></span><span></span><small>roadrescue-ng.vercel.app</small></div>
+                <div class="preview-landing">
+                  <header><strong>ROADRESCUE<span> NG</span></strong><span>HOME&nbsp;&nbsp; SERVICES&nbsp;&nbsp; GET HELP&nbsp; ↗</span></header>
+                  <div class="preview-landing-copy"><small>ROADSIDE ASSISTANCE, WHEN YOU NEED IT</small><b>Help is<br><i>on the way.</i></b><span>Fast roadside support for breakdowns, towing and emergencies.</span><em>REQUEST ASSISTANCE&nbsp; ↗</em></div>
+                  <div class="preview-landing-art"><i></i><i></i><i></i></div>
+                </div>
+              </div>
             </div>
 
-            <h3>RoadRescue NG</h3>
+            <div class="project-content">
+              <div class="project-meta"><span>Landing page</span><span>2026</span></div>
+              <h3>RoadRescue NG</h3>
+              <p class="project-summary">A premium landing page designed to turn attention into enquiries.</p>
 
-            <p>
+              <dl class="project-facts">
+                <div><dt>Context</dt><dd>Connects drivers with help during breakdowns and emergencies.</dd></div>
+                <div><dt>Problem</dt><dd>Drivers need a clear, trusted way to request support quickly.</dd></div>
+                <div><dt>My role</dt><dd>Designed the landing page and assistance-focused journey.</dd></div>
+              </dl>
 
-              A premium landing page designed to turn
+              <a class="project-link" href="https://roadrescue-ng.vercel.app" target="_blank" rel="noopener noreferrer">View live project <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
 
-              attention into enquiries.
-
-            </p>
-
-            <p class="project-note"><strong>Understanding:</strong> A roadside-assistance service that connects drivers with help during breakdowns and emergencies. <strong>Problem:</strong> Drivers need a clear, trusted way to request support quickly. <strong>Responsibility:</strong> I designed the landing page and assistance-focused user journey.</p>
-
-            <a class="project-link" href="https://roadrescue-ng.vercel.app" target="_blank" rel="noopener noreferrer">View live project <span aria-hidden="true">↗</span></a>
-
-          </div>
-
-        </article>
-
+        </div>
+        <p class="filter-empty" id="filterEmpty" hidden>No projects in this category yet.</p>
       </div>
-
     </section>
 
     <!-- ================= SERVICES ================= -->
-
     <section class="section services" id="services">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">Services</p>
+            <h2>The right build for <span>what you need.</span></h2>
+          </div>
+          <p class="section-intro">Clear scope, fixed starting prices, and no surprises. Every build is responsive, fast and ready for search.</p>
+        </div>
 
-      <div class="section-heading">
+        <div class="services-list">
+          <article class="service-row">
+            <span class="service-num">01</span>
+            <h3>Business Websites</h3>
+            <p>Professional multi-page websites that establish credibility and generate leads.</p>
+            <strong class="service-price"><small>From</small> $500</strong>
+          </article>
 
-        <p class="eyebrow">SERVICES</p>
+          <article class="service-row featured">
+            <span class="service-num">02</span>
+            <h3>Landing Pages <span class="tag">Popular</span></h3>
+            <p>Focused, single-page experiences shaped around your offer and target audience.</p>
+            <strong class="service-price"><small>From</small> $300</strong>
+          </article>
 
-        <h2>
-
-          The right build for
-
-          <span>what you need.</span>
-
-        </h2>
-
+          <article class="service-row">
+            <span class="service-num">03</span>
+            <h3>Web Applications</h3>
+            <p>Interactive dashboards, tools and custom web applications with a Django backend.</p>
+            <button type="button" class="service-price service-cta" data-focus-target="#contactForm" aria-label="Open the contact form for a custom quote">Custom quote <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="services-grid">
+    <!-- ================= SKILLS ================= -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Capabilities</p>
+          <h2>One partner, from first sketch <span>to launch.</span></h2>
+        </div>
 
-        <article class="service-card">
-
-          <span class="service-icon">01</span>
-
-          <h3>Business Websites</h3>
-
-          <p>
-
-            I build professional websites that establish
-
-            credibility and generate leads.
-
-          </p>
-
-          <strong>From $500</strong>
-
-        </article>
-
-        <article class="service-card featured">
-
-          <span class="service-icon">02</span>
-
-          <h3>Landing Pages</h3>
-
-          <p>
-
-            I create focused landing pages shaped around
-
-            your offer and target audience.
-
-          </p>
-
-          <strong>From $300</strong>
-
-        </article>
-
-        <article class="service-card">
-
-          <span class="service-icon">03</span>
-
-          <h3>Web Applications</h3>
-
-          <p>
-
-            I develop interactive dashboards, tools and custom
-
-            web applications.
-
-          </p>
-
-          <button
-            type="button"
-            class="service-cta"
-            data-focus-target="#contactForm"
-            aria-label="Open the contact form for a custom quote"
-          >
-            Custom quote
-          </button>
-
-        </article>
-
+        <ul class="skills-grid">
+          <li class="skill-card"><span class="skill-number">01</span><h3>HTML</h3><p>Semantic, accessible and well-structured markup.</p></li>
+          <li class="skill-card"><span class="skill-number">02</span><h3>CSS</h3><p>Responsive layouts, motion and modern UI.</p></li>
+          <li class="skill-card"><span class="skill-number">03</span><h3>JavaScript</h3><p>Interactive experiences and dynamic functionality.</p></li>
+          <li class="skill-card"><span class="skill-number">04</span><h3>React</h3><p>Reusable, component-based interfaces.</p></li>
+          <li class="skill-card"><span class="skill-number">05</span><h3>Django</h3><p>Robust backend architecture for secure web apps.</p></li>
+          <li class="skill-card"><span class="skill-number">06</span><h3>PostgreSQL</h3><p>Reliable storage and scalable relational design.</p></li>
+          <li class="skill-card"><span class="skill-number">07</span><h3>Git &amp; GitHub</h3><p>Version control and professional workflows.</p></li>
+          <li class="skill-card"><span class="skill-number">08</span><h3>Responsive Design</h3><p>Polished experiences across every screen size.</p></li>
+        </ul>
       </div>
-
     </section>
 
     <!-- ================= PROCESS ================= -->
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Process</p>
+          <h2>A clear process. <span>No guesswork.</span></h2>
+        </div>
 
-    <section class="section process">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">PROCESS</p>
-
-        <h2>
-
-          A clear process.
-
-          <span>No guesswork.</span>
-
-        </h2>
-
+        <ol class="process-grid">
+          <li class="process-step"><span class="process-num">01</span><h3>Discover</h3><p>I get to know your goals, audience and requirements.</p></li>
+          <li class="process-step"><span class="process-num">02</span><h3>Design</h3><p>I shape a clear visual direction around those goals.</p></li>
+          <li class="process-step"><span class="process-num">03</span><h3>Build</h3><p>I build for speed, accessibility and every screen size.</p></li>
+          <li class="process-step"><span class="process-num">04</span><h3>Launch</h3><p>I test the details and get your project live.</p></li>
+        </ol>
       </div>
-
-      <div class="process-grid">
-
-        <div class="process-step">
-
-          <span>01</span>
-
-          <h3>Discover</h3>
-
-          <p>
-
-            I get to know your goals, audience and requirements.
-
-          </p>
-
-        </div>
-
-        <div class="process-step">
-
-          <span>02</span>
-
-          <h3>Design</h3>
-
-          <p>
-
-            I shape a clear visual direction around your goals.
-
-          </p>
-
-        </div>
-
-        <div class="process-step">
-
-          <span>03</span>
-
-          <h3>Build</h3>
-
-          <p>
-
-            I build for speed, accessibility and a smooth experience on every screen.
-
-          </p>
-
-        </div>
-
-        <div class="process-step">
-
-          <span>04</span>
-
-          <h3>Launch</h3>
-
-          <p>
-
-            I test the details and prepare your project for launch.
-
-          </p>
-
-        </div>
-
-      </div>
-
     </section>
 
     <!-- ================= CONTACT ================= -->
-
     <section class="section contact" id="contact">
-
-      <div class="contact-container">
-
+      <div class="container contact-grid">
         <div class="contact-info">
+          <p class="eyebrow">Contact</p>
+          <h2>Tell me what <span>you’re working on.</span></h2>
+          <p class="contact-lead">Share a few details and I’ll get back to you within one business day with the next steps.</p>
 
-          <p class="eyebrow">CONTACT</p>
-
-          <h2>
-
-            Tell me what
-
-            <span>you’re working on.</span>
-
-          </h2>
-
-          <p>
-
-            Tell me what you’re working on and I’ll get back to you
-
-            with the next steps.
-
-          </p>
-
-          <div class="direct-links">
-
-            <a href="mailto:adeoyeridwan073@gmail.com">
-
-              Email <span aria-hidden="true">↗</span> adeoyeridwan073@gmail.com
-
-            </a>
-
-            <a
-
-              href="https://wa.me/message/Z6MMNN4DO3PGI1"
-
-              target="_blank"
-
-              rel="noopener noreferrer"
-
-            >
-
-              WhatsApp
-
-            </a>
-
-            <a
-
-              href="https://www.tiktok.com/@kwickboxdev?_r=1&_t=ZS-99rKC6BTWdR"
-
-              target="_blank"
-
-              rel="noopener noreferrer"
-
-            >
-
-              TikTok
-
-            </a>
-
-            <a
-
-              href="https://www.instagram.com/kwickboxdev?stkn=ajJja2VuOXVuMHpr"
-
-              target="_blank"
-
-              rel="noopener noreferrer"
-
-            >
-
-              Instagram
-
-            </a>
-
-          </div>
-
+          <ul class="direct-links">
+            <li><a href="mailto:adeoyeridwan073@gmail.com"><span>Email</span><strong>adeoyeridwan073@gmail.com</strong><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://wa.me/message/Z6MMNN4DO3PGI1" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>Message me</strong><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://www.instagram.com/kwickboxdev?stkn=ajJja2VuOXVuMHpr" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>@kwickboxdev</strong><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://www.tiktok.com/@kwickboxdev?_r=1&amp;_t=ZS-99rKC6BTWdR" target="_blank" rel="noopener noreferrer"><span>TikTok</span><strong>@kwickboxdev</strong><i aria-hidden="true">↗</i></a></li>
+          </ul>
         </div>
 
         <form class="contact-form" id="contactForm" method="post" action="{% url 'contact_submit' %}">
@@ -789,76 +332,25 @@
             <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
           </div>
 
-          <div class="form-group">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
 
-            <label for="name">Name</label>
-
-            <input
-
-              type="text"
-
-              id="name"
-
-              name="name"
-
-              placeholder="Your name"
-
-              required
-
-            >
-
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
           </div>
 
           <div class="form-group">
-
-            <label for="email">Email</label>
-
-            <input
-
-              type="email"
-
-              id="email"
-
-              name="email"
-
-              placeholder="you@example.com"
-
-              required
-
-            >
-
-          </div>
-
-          <div class="form-group">
-
             <label for="message">Project details</label>
-
-            <textarea
-
-              id="message"
-
-              name="message"
-
-              rows="6"
-
-              placeholder="Tell us about your project..."
-
-              required
-
-            ></textarea>
-
+            <textarea id="message" name="message" rows="6" placeholder="What are you building, and when do you need it?" required></textarea>
           </div>
 
-          <button
-
-            type="submit"
-
-            class="btn btn-primary submit-btn"
-
-          >
-
-            Send message →
-
+          <button type="submit" class="btn btn-primary submit-btn">
+            <span class="btn-label">Send message</span> <span aria-hidden="true">→</span>
           </button>
 
           {% if messages %}
@@ -867,87 +359,53 @@
             </div>
           {% endif %}
 
-          <p
-
-            class="form-success"
-
-            id="formSuccess"
-
-            aria-live="polite"
-
-          ></p>
-
+          <p class="form-success" id="formSuccess" aria-live="polite"></p>
         </form>
-
       </div>
-
     </section>
 
   </main>
 
   <!-- ================= FOOTER ================= -->
-
   <footer class="site-footer">
-
     <div class="container footer-inner">
-
       <div class="footer-brand">
-
-        <a href="#about" class="footer-logo">Adeoye Ridwan<span>.</span></a>
-
+        <a href="#home" class="footer-logo">Adeoye Ridwan<span>.</span></a>
         <p>Independent web design and development for growing businesses.</p>
-
-        <nav class="footer-social" aria-label="Social and contact links">
-
-          <a href="https://wa.me/message/Z6MMNN4DO3PGI1" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="" width="20" height="20">
-          </a>
-
-          <a class="social-dark" href="https://www.tiktok.com/@kwickboxdev?_r=1&amp;_t=ZS-99rKC6BTWdR" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="" width="20" height="20">
-          </a>
-
-          <a href="mailto:adeoyeridwan073@gmail.com" aria-label="Email Adeoye" title="Email">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-              <path d="m4 7 8 6 8-6"></path>
-            </svg>
-          </a>
-
-          <a href="https://www.instagram.com/kwickboxdev?stkn=ajJja2VuOXVuMHpr" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="" width="20" height="20">
-          </a>
-
-          <a class="social-dark" href="https://github.com/adeoyeridwan073-creator/my-repo" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
-            <img src="https://cdn.simpleicons.org/github/FFFFFF" alt="" width="20" height="20">
-          </a>
-
-        </nav>
-
       </div>
 
       <nav class="footer-links" aria-label="Footer navigation">
-
-        <a href="#home">Home</a>
-
         <a href="#projects">Work</a>
-
         <a href="#services">Services</a>
-
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
-
       </nav>
 
-      <a href="#home" class="back-top">Back to top ↑</a>
-
+      <nav class="footer-social" aria-label="Social and contact links">
+        <a href="https://wa.me/message/Z6MMNN4DO3PGI1" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3a8.5 8.5 0 1 1 15.5-4.6Z"/><path d="M9 8.5c.3 2.8 3.4 6 6.5 6.5l1-1.3-2-1-1 .8c-1-.4-2.3-1.7-2.7-2.7l.8-1-1-2Z" class="fill"/></svg>
+        </a>
+        <a href="https://www.instagram.com/kwickboxdev?stkn=ajJja2VuOXVuMHpr" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" class="fill"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@kwickboxdev?_r=1&amp;_t=ZS-99rKC6BTWdR" aria-label="TikTok" title="TikTok" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></svg>
+        </a>
+        <a href="https://github.com/adeoyeridwan073-creator/my-repo" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-5.5-2.5M14.5 21v-3.4c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.3 2.9 5.3 3.2 5.3 3.2a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 3.9 9.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        </a>
+        <a href="mailto:adeoyeridwan073@gmail.com" aria-label="Email Adeoye" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+      </nav>
     </div>
 
-    <p class="copyright">© <span id="year"></span> Adeoye Ridwan. Built with care.</p>
-
+    <div class="container footer-bottom">
+      <p class="copyright">© <span id="year"></span> Adeoye Ridwan · Kwickbox Digital</p>
+      <a href="#home" class="back-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 
-  <script src="{% static 'portfolio.js' %}"></script>
-
+  <script src="{% static 'portfolio.js' %}?v=6"></script>
 </body>
-
 </html>

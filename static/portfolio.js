@@ -1,216 +1,162 @@
 /* =====================================================
+   HEADER: scrolled state
+===================================================== */
 
+const header = document.getElementById("header");
+
+const updateHeader = () => {
+  header.classList.toggle("scrolled", window.scrollY > 8);
+};
+
+updateHeader();
+window.addEventListener("scroll", updateHeader, { passive: true });
+
+/* =====================================================
    MOBILE NAVIGATION
-
 ===================================================== */
 
 const menuToggle = document.getElementById("menuToggle");
-
 const nav = document.getElementById("nav");
 
+const setMenu = open => {
+  nav.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+};
+
 menuToggle.addEventListener("click", () => {
-
-  const isOpen = nav.classList.toggle("open");
-
-  menuToggle.setAttribute(
-
-    "aria-expanded",
-
-    isOpen
-
-  );
-
-  menuToggle.setAttribute(
-
-    "aria-label",
-
-    isOpen ? "Close navigation menu" : "Open navigation menu"
-
-  );
-
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-
+  setMenu(!nav.classList.contains("open"));
 });
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && nav.classList.contains("open")) {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-    menuToggle.textContent = "☰";
+    setMenu(false);
     menuToggle.focus();
   }
 });
 
-/* Close mobile menu after clicking a link */
+document.addEventListener("click", event => {
+  if (nav.classList.contains("open") && !nav.contains(event.target) && !menuToggle.contains(event.target)) {
+    setMenu(false);
+  }
+});
 
-document.querySelectorAll(".nav a").forEach(link => {
-
-  link.addEventListener("click", () => {
-
-    nav.classList.remove("open");
-
-    menuToggle.setAttribute(
-
-      "aria-expanded",
-
-      "false"
-
-    );
-
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-    menuToggle.textContent = "☰";
-
-  });
-
+nav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => setMenu(false));
 });
 
 /* =====================================================
-
-   DARK / LIGHT MODE
-
+   ACTIVE NAV LINK
 ===================================================== */
 
-const themeToggle =
+const navLinks = [...nav.querySelectorAll("a:not(.nav-cta)")];
+const sections = navLinks
+  .map(link => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
 
-  document.getElementById("themeToggle");
+const sectionObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+      });
+    });
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
 
-const savedTheme =
+sections.forEach(section => sectionObserver.observe(section));
 
-  localStorage.getItem("kwickbox-theme");
+/* =====================================================
+   DARK / LIGHT MODE
+   (initial class is set inline in <body> to avoid a flash)
+===================================================== */
 
-if (savedTheme === "light") {
+const themeToggle = document.getElementById("themeToggle");
 
-  document.body.classList.add("light");
+const updateThemeToggle = () => {
+  const isDark = document.body.classList.contains("dark");
+  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+};
 
-  themeToggle.textContent = "☾";
-
-}
+updateThemeToggle();
 
 themeToggle.addEventListener("click", () => {
-
-  document.body.classList.toggle("light");
-
-  const isLight =
-
-    document.body.classList.contains("light");
-
-  themeToggle.textContent =
-
-    isLight ? "☾" : "☀";
-
-  localStorage.setItem(
-
-    "kwickbox-theme",
-
-    isLight ? "light" : "dark"
-
-  );
-
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("kwickbox-theme", isDark ? "dark" : "light");
+  updateThemeToggle();
 });
 
 /* =====================================================
-
    PROJECT FILTERS
-
 ===================================================== */
 
-const filters =
-
-  document.querySelectorAll(".filter");
-
-const projectCards =
-
-  document.querySelectorAll(".project-card");
+const filters = document.querySelectorAll(".filter");
+const projectsGrid = document.querySelector(".projects-grid");
+const projectCards = document.querySelectorAll(".project-card");
+const filterEmpty = document.getElementById("filterEmpty");
 
 filters.forEach(filter => {
-
   filter.addEventListener("click", () => {
-
     filters.forEach(button => {
-
-      button.classList.remove("active");
-
+      const isActive = button === filter;
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
     });
 
-    filter.classList.add("active");
-
-    const selectedFilter =
-
-      filter.dataset.filter;
+    const selected = filter.dataset.filter;
+    let firstVisible = null;
 
     projectCards.forEach(card => {
-
-      const category =
-
-        card.dataset.category;
-
-      if (
-
-        selectedFilter === "all" ||
-
-        category === selectedFilter
-
-      ) {
-
-        card.style.display = "block";
-
-      } else {
-
-        card.style.display = "none";
-
-      }
-
+      const hidden = selected !== "all" && card.dataset.category !== selected;
+      card.classList.toggle("hidden", hidden);
+      card.classList.remove("is-first");
+      if (!hidden && !firstVisible) firstVisible = card;
     });
 
+    if (firstVisible) firstVisible.classList.add("is-first");
+    projectsGrid.classList.toggle("is-filtered", selected !== "all");
+    filterEmpty.hidden = Boolean(firstVisible);
   });
-
 });
 
 /* =====================================================
-
    CONTACT FORM
-
 ===================================================== */
 
-const contactForm =
+const contactForm = document.getElementById("contactForm");
+const formSuccess = document.getElementById("formSuccess");
+const submitButton = contactForm.querySelector(".submit-btn");
+const submitLabel = submitButton.querySelector(".btn-label");
 
-  document.getElementById("contactForm");
-
-const formSuccess =
-
-  document.getElementById("formSuccess");
-
-const customQuoteButtons =
-
-  document.querySelectorAll("[data-focus-target='#contactForm']");
-
-customQuoteButtons.forEach(button => {
+document.querySelectorAll("[data-focus-target]").forEach(button => {
   button.addEventListener("click", () => {
     const target = document.querySelector(button.dataset.focusTarget);
-
     if (!target) return;
 
     target.scrollIntoView({ behavior: "smooth", block: "center" });
     target.classList.remove("is-highlight");
     void target.offsetWidth;
     target.classList.add("is-highlight");
+    window.setTimeout(() => target.classList.remove("is-highlight"), 1600);
 
-    window.setTimeout(() => {
-      target.classList.remove("is-highlight");
-    }, 1600);
-
-    const firstField = target.querySelector("input, textarea");
-    if (firstField) {
-      firstField.focus({ preventScroll: true });
-    }
+    const firstField = target.querySelector("input:not([tabindex='-1']), textarea");
+    if (firstField) firstField.focus({ preventScroll: true });
   });
 });
 
+const showFormStatus = (text, isError = false) => {
+  formSuccess.textContent = text;
+  formSuccess.classList.toggle("is-error", isError);
+};
+
 contactForm.addEventListener("submit", async event => {
   event.preventDefault();
-  formSuccess.textContent = "";
+  showFormStatus("");
+  submitButton.disabled = true;
+  submitLabel.textContent = "Sending…";
 
   try {
     const response = await fetch(contactForm.action, {
@@ -218,78 +164,72 @@ contactForm.addEventListener("submit", async event => {
       body: new FormData(contactForm),
       headers: { "X-Requested-With": "XMLHttpRequest" }
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      formSuccess.textContent = result.error ||
-        "We couldn't send your message. Please try again.";
+      showFormStatus(
+        result.error ||
+          (response.status === 403
+            ? "Your session expired. Please refresh the page and try again."
+            : "Something went wrong on our side. Please email adeoyeridwan073@gmail.com instead."),
+        true
+      );
       return;
     }
 
-    formSuccess.textContent = result.message;
+    showFormStatus(result.message);
     contactForm.reset();
   } catch {
-    formSuccess.textContent =
-      "Couldn't reach the server. Please try again later.";
+    showFormStatus("Couldn't reach the server. Please try again later.", true);
+  } finally {
+    submitButton.disabled = false;
+    submitLabel.textContent = "Send message";
   }
 });
 
 /* =====================================================
-
    SCROLL REVEAL
-
 ===================================================== */
 
-const observer =
+const revealObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+);
 
-  new IntersectionObserver(
+const staggerGroups = [".skills-grid", ".process-grid", ".principles", ".services-list", ".projects-grid"];
 
-    entries => {
-
-      entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-          entry.target.classList.add("visible");
-
-          observer.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-
-    {
-
-      threshold: 0.12
-
-    }
-
-  );
+staggerGroups.forEach(selector => {
+  document.querySelectorAll(`${selector} > *`).forEach((el, i) => {
+    el.style.setProperty("--delay", `${Math.min(i, 6) * 70}ms`);
+  });
+});
 
 document
-
   .querySelectorAll(
-
-    ".section-heading, .skill-card, .project-card, .service-card, .process-step, .contact-container"
-
+    ".section-heading, .about-body, .skill-card, .project-card, .service-row, .process-step, .contact-info, .contact-form"
   )
-
   .forEach(element => {
-
     element.classList.add("reveal");
+    revealObserver.observe(element);
 
-    observer.observe(element);
-
+    // Once revealed, drop the reveal classes so hover transitions aren't delayed.
+    element.addEventListener("transitionend", function cleanup(event) {
+      if (event.target !== element || event.propertyName !== "opacity") return;
+      element.classList.remove("reveal", "visible");
+      element.style.removeProperty("--delay");
+      element.removeEventListener("transitionend", cleanup);
+    });
   });
 
 /* =====================================================
-
    CURRENT YEAR
-
 ===================================================== */
 
-document.getElementById("year").textContent =
-
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
