@@ -10,19 +10,19 @@ class ContactSubmissionTests(TestCase):
         response = self.client.get(reverse("portfolio"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'class="preview-storefront"')
-        self.assertContains(response, 'class="preview-dashboard"')
-        self.assertContains(response, 'class="preview-landing"')
+        self.assertContains(response, 'class="project-preview preview-light"')
+        self.assertContains(response, 'class="project-preview preview-dark"')
         self.assertContains(response, "Adeoye Ridwan")
         self.assertContains(response, "Founder of Kwickbox")
-        self.assertContains(response, "Websites for")
+        self.assertContains(response, "Your business,")
         self.assertEqual(response.content.count(b"<h1"), 1)
-        self.assertContains(response, "A workspace for viewing bookings, services and customer activity in one place.")
-        self.assertContains(response, "A storefront that helps customers discover and buy everyday products.")
-        self.assertContains(response, "Scattered business information makes daily decisions slower.")
-        self.assertContains(response, "Drivers need a clear, trusted way to request support quickly.")
+        self.assertContains(response, "<h3>Salubata</h3>", html=False)
+        self.assertContains(response, "<h3>KwickBook</h3>", html=False)
+        self.assertContains(response, "<h3>RoadRescue NG</h3>", html=False)
+        self.assertContains(response, "https://e-commerce-product-page-qbkn.vercel.app")
+        self.assertContains(response, "https://roadrescue-ng.vercel.app")
         self.assertContains(response, "/static/adeoye-ridwan.jpeg")
-        self.assertContains(response, 'aria-label="Social and contact links"')
+        self.assertContains(response, 'aria-label="Social links"')
         self.assertContains(response, "https://github.com/adeoyeridwan073-creator/my-repo")
         self.assertContains(response, "https://wa.me/message/Z6MMNN4DO3PGI1")
         self.assertContains(response, 'action="/contact/"')
@@ -35,7 +35,7 @@ class ContactSubmissionTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'data-focus-target="#contactForm"')
-        self.assertContains(response, "Custom quote")
+        self.assertContains(response, "Ask for a quote")
 
     def test_valid_submission_is_saved(self):
         response = self.client.post(

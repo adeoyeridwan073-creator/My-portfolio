@@ -69,60 +69,6 @@ const sectionObserver = new IntersectionObserver(
 sections.forEach(section => sectionObserver.observe(section));
 
 /* =====================================================
-   DARK / LIGHT MODE
-   (initial class is set inline in <body> to avoid a flash)
-===================================================== */
-
-const themeToggle = document.getElementById("themeToggle");
-
-const updateThemeToggle = () => {
-  const isDark = document.body.classList.contains("dark");
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-  themeToggle.setAttribute("aria-pressed", String(isDark));
-};
-
-updateThemeToggle();
-
-themeToggle.addEventListener("click", () => {
-  const isDark = document.body.classList.toggle("dark");
-  localStorage.setItem("kwickbox-theme", isDark ? "dark" : "light");
-  updateThemeToggle();
-});
-
-/* =====================================================
-   PROJECT FILTERS
-===================================================== */
-
-const filters = document.querySelectorAll(".filter");
-const projectsGrid = document.querySelector(".projects-grid");
-const projectCards = document.querySelectorAll(".project-card");
-const filterEmpty = document.getElementById("filterEmpty");
-
-filters.forEach(filter => {
-  filter.addEventListener("click", () => {
-    filters.forEach(button => {
-      const isActive = button === filter;
-      button.classList.toggle("active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-
-    const selected = filter.dataset.filter;
-    let firstVisible = null;
-
-    projectCards.forEach(card => {
-      const hidden = selected !== "all" && card.dataset.category !== selected;
-      card.classList.toggle("hidden", hidden);
-      card.classList.remove("is-first");
-      if (!hidden && !firstVisible) firstVisible = card;
-    });
-
-    if (firstVisible) firstVisible.classList.add("is-first");
-    projectsGrid.classList.toggle("is-filtered", selected !== "all");
-    filterEmpty.hidden = Boolean(firstVisible);
-  });
-});
-
-/* =====================================================
    CONTACT FORM
 ===================================================== */
 
@@ -203,7 +149,7 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
 );
 
-const staggerGroups = [".skills-grid", ".process-grid", ".principles", ".services-list", ".projects-grid"];
+const staggerGroups = [".projects-grid", ".services-grid", ".process-grid"];
 
 staggerGroups.forEach(selector => {
   document.querySelectorAll(`${selector} > *`).forEach((el, i) => {
@@ -213,7 +159,7 @@ staggerGroups.forEach(selector => {
 
 document
   .querySelectorAll(
-    ".section-heading, .about-body, .skill-card, .project-card, .service-row, .process-step, .contact-info, .contact-form"
+    ".section-head, .project-card, .service-card, .process-grid li, .toolkit, .contact-info, .contact-form"
   )
   .forEach(element => {
     element.classList.add("reveal");
