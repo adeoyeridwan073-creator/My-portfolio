@@ -985,6 +985,7 @@ h3 {
   position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-top: clamp(72px, 10vw, 120px);
@@ -992,15 +993,54 @@ h3 {
   font-weight: 600;
 }
 
-.site-footer nav {
+.footer-right {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 24px;
 }
 
-.site-footer a:hover {
+.social {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.social-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social-instagram svg {
+  width: 28px;
+  height: 28px;
+}
+
+.social-link:hover {
+  transform: translate(-2px, -2px) rotate(-6deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.back-top:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* brand icons keep their own colours inside buttons */
+.btn svg.icon-brand {
+  width: 22px;
+  height: 22px;
+  stroke: none;
 }
 
 /* ================= 11. MOTION ================= */
@@ -1178,5 +1218,6 @@ h3 {
 
   .site-footer {
     flex-direction: column;
+    align-items: flex-start;
   }
 }
