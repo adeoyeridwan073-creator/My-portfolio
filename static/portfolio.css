@@ -685,6 +685,48 @@ h3 {
   background: var(--yellow);
 }
 
+.preview-brand {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  color: var(--white);
+}
+
+.preview-brand small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.preview-brand b {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.preview-window {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  width: 64px;
+  height: 84px;
+  padding: 5px;
+  border: 3px solid var(--white);
+  border-radius: 8px;
+}
+
+.preview-brand .preview-window i {
+  border-radius: 3px;
+  background: var(--plum);
+}
+
+.preview-brand .preview-window i:first-child {
+  background: var(--yellow);
+}
+
 /* ================= 8. SERVICES ================= */
 
 .services-grid {

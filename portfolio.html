@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 
   {% load static %}
-  <link rel="stylesheet" href="{% static 'portfolio.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'portfolio.css' %}?v=7">
 </head>
 
 <body>
@@ -113,13 +113,17 @@
           </article>
 
           <article class="project-card bg-green project-card-offset">
-            <div class="project-preview preview-dark" aria-hidden="true">
-              <i style="height: 35%"></i><i style="height: 60%"></i><i style="height: 48%"></i><i class="bar-hi" style="height: 92%"></i><i style="height: 70%"></i>
+            <div class="project-preview preview-dark preview-brand" aria-hidden="true">
+              <small>OYE ALUMINUM</small>
+              <div class="preview-row">
+                <b>Windows, doors &amp; roofing.</b>
+                <span class="preview-window"><i></i><i></i><i></i><i></i></span>
+              </div>
             </div>
-            <p class="project-tag">Full-stack · Django</p>
-            <h3>KwickBook</h3>
-            <p>Bookings, services and customers in one tidy dashboard. Less juggling, more doing.</p>
-            <a class="btn btn-dark btn-small" href="#contact">I want one like this</a>
+            <p class="project-tag">Business website</p>
+            <h3>OYE Aluminum</h3>
+            <p>A sharp showcase for aluminium windows, doors and roofing that turns visitors into enquiries.</p>
+            <a class="btn btn-dark btn-small" href="https://www.oyealuminium.com" target="_blank" rel="noopener noreferrer">See it live <span aria-hidden="true">↗</span></a>
           </article>
 
           <article class="project-card bg-yellow">
