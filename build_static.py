@@ -23,7 +23,8 @@ DIST = ROOT / "dist"
 shutil.rmtree(DIST, ignore_errors=True)
 DIST.mkdir()
 shutil.copytree(ROOT / "static", DIST / "static")
-(DIST / "index.html").write_text(
-    render_to_string("portfolio.html", {"static_site": True}), encoding="utf-8"
-)
+html = render_to_string("portfolio.html", {"static_site": True})
+# Relative links, so the site also works in a subfolder such as GitHub Pages.
+(DIST / "index.html").write_text(html.replace('"/static/', '"static/'), encoding="utf-8")
+(DIST / ".nojekyll").touch()  # GitHub Pages: serve the files as they are
 print(f"Built {DIST}")
