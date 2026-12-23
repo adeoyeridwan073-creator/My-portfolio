@@ -217,8 +217,8 @@
           </div>
         </div>
 
-        <form class="contact-form" id="contactForm" method="post" action="{% url 'contact_submit' %}">
-          {% csrf_token %}
+        <form class="contact-form" id="contactForm" {% if static_site %}data-whatsapp="https://wa.me/message/Z6MMNN4DO3PGI1"{% else %}method="post" action="{% url 'contact_submit' %}"{% endif %}>
+          {% if not static_site %}{% csrf_token %}{% endif %}
 
           <div class="form-trap" aria-hidden="true">
             <label for="website">Leave this field empty</label>
@@ -242,7 +242,7 @@
           </div>
 
           <button type="submit" class="btn btn-primary btn-block submit-btn">
-            <span class="btn-label">Send message</span> <span aria-hidden="true">→</span>
+            <span class="btn-label">{% if static_site %}Copy and open WhatsApp{% else %}Send message{% endif %}</span> <span aria-hidden="true">→</span>
           </button>
 
           {% if messages %}
@@ -289,6 +289,6 @@
 
   </main>
 
-  <script src="{% static 'portfolio.js' %}?v=7"></script>
+  <script src="{% static 'portfolio.js' %}?v=8"></script>
 </body>
 </html>

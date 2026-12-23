@@ -101,6 +101,23 @@ const showFormStatus = (text, isError = false) => {
 contactForm.addEventListener("submit", async event => {
   event.preventDefault();
   showFormStatus("");
+
+  // Static site: there is no server, so copy the message and open WhatsApp.
+  const whatsapp = contactForm.dataset.whatsapp;
+  if (whatsapp) {
+    const data = new FormData(contactForm);
+    if (data.get("website")) return;
+    try {
+      await navigator.clipboard.writeText(
+        `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+      );
+      showFormStatus("Message copied. Paste it into WhatsApp and press send. If WhatsApp didn't open, tap WhatsApp me.");
+      window.open(whatsapp, "_blank", "noopener");
+    } catch {
+      showFormStatus("Couldn't copy your message. Please use the WhatsApp me or Email me button instead.", true);
+    }
+    return;
+  }
   submitButton.disabled = true;
   submitLabel.textContent = "Sending…";
 
