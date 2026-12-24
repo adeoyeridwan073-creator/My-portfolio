@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaluBàtà Archive — Footwear, made to move</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="announcement-bar">
+    <span>Complimentary delivery on orders over $150</span>
+    <span aria-hidden="true">·</span>
+    <span class="announcement-extra">Thoughtfully chosen, made to move</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+
+      <a href="#" class="logo" onclick="showView('home'); return false;">Salu<span class="logo-dot">Bàtà</span></a>
+
+      <nav class="nav desktop-nav">
+        <a href="#" data-filter="all" class="nav-link active" onclick="showView('home'); setCategory('all'); return false;">Collections</a>
+        <a href="#featured" data-filter="running" class="nav-link" onclick="setCategory('running'); return false;">Running</a>
+        <a href="#featured" data-filter="lifestyle" class="nav-link" onclick="setCategory('lifestyle'); return false;">Lifestyle</a>
+        <a href="#featured" data-filter="basketball" class="nav-link" onclick="setCategory('basketball'); return false;">Basketball</a>
+        <a href="#featured" data-filter="limited" class="nav-link" onclick="setCategory('limited'); return false;">Limited</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="header-icon search-toggle" id="search-toggle" aria-label="Open product search" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button class="header-icon wishlist-toggle" id="wishlist-toggle" aria-label="Show wishlist" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <a class="header-icon account-link" href="#newsletter" aria-label="Newsletter and updates">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+        </a>
+        <button class="cart-btn" id="cart-btn" aria-label="Cart" aria-controls="cart-dropdown" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span id="cart-badge" class="cart-badge hidden">0</span>
+        </button>
+        <div class="avatar" title="Account">S</div>
+      </div>
+    </div>
+    <form class="header-search hidden" id="header-search" role="search">
+      <label for="search-input">Search footwear</label>
+      <input id="search-input" type="search" placeholder="Try “runner” or “court”" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </header>
+
+  <!-- Mobile nav -->
+  <div id="mobile-nav" class="mobile-nav hidden" role="dialog" aria-modal="true" aria-label="Main navigation">
+    <div class="mobile-nav-overlay" onclick="closeMobileNav()"></div>
+    <div class="mobile-nav-panel">
+      <button type="button" class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Close navigation">&times;</button>
+      <a href="#featured" class="mobile-nav-link" onclick="setCategory('all'); closeMobileNav(); return false;">All footwear</a>
+      <a href="#featured" class="mobile-nav-link" onclick="setCategory('running'); closeMobileNav(); return false;">Running</a>
+      <a href="#featured" class="mobile-nav-link" onclick="setCategory('lifestyle'); closeMobileNav(); return false;">Lifestyle</a>
+      <a href="#featured" class="mobile-nav-link" onclick="setCategory('basketball'); closeMobileNav(); return false;">Basketball</a>
+      <a href="#featured" class="mobile-nav-link" onclick="setCategory('limited'); closeMobileNav(); return false;">Limited</a>
+    </div>
+  </div>
+
+  <!-- Mini Cart -->
+  <div id="cart-dropdown" class="cart-dropdown hidden" role="dialog" aria-label="Shopping cart">
+    <div class="cart-dropdown-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="Close">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div id="cart-empty" class="cart-empty">
+      <p>Your cart is empty</p>
+      <button class="btn btn-outline" onclick="closeCart(); showView('home')">Continue Shopping</button>
+    </div>
+    <div id="cart-footer" class="cart-footer hidden">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="openCheckout()">Checkout</button>
+    </div>
+  </div>
+
+  <main class="main">
+    <!-- ========== HOME / COLLECTIONS ========== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <span class="hero-kicker"><span></span> SaluBàtà field notes · Issue 026</span>
+            <h1>Good shoes.<br><span class="accent">Good stories.</span></h1>
+            <p>A rotating archive of sneakers worth keeping close. Pick your pair, wear it everywhere, make it yours.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Browse the archive <span aria-hidden="true">↗</span></button>
+              <button class="btn btn-secondary" onclick="document.querySelector('.category-section').scrollIntoView({behavior:'smooth'})">Explore by mood</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="images/sneekers1.jpeg" alt="Red suede sneakers from the SaluBàtà collection">
+            <div class="hero-image-wash"></div>
+            <div class="hero-stamp"><span>01</span> / THE EVERYDAY EDIT</div>
+            <button type="button" class="hero-product-note" onclick="openProduct(1)" aria-label="View Classic Low-Top Sneakers">
+              <span class="hero-product-label">IN THE SPOTLIGHT</span>
+              <strong>Classic Low-Top</strong>
+              <span>$125 <span class="hero-note-arrow">↗</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section class="container category-section" aria-labelledby="category-title">
+        <div class="section-header category-heading">
+          <div>
+            <p class="section-eyebrow">A shoe for every side quest</p>
+            <h2 id="category-title">Pick your lane<span>.</span></h2>
+          </div>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="#featured" onclick="setCategory('running'); return false;">
+            <img src="images/sneekers2.jpeg" alt="" loading="lazy">
+            <span class="category-shade"></span><span class="category-copy"><strong>On the move</strong><small>Running &amp; training</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="#featured" onclick="setCategory('lifestyle'); return false;">
+            <img src="images/sneekers3.jpeg" alt="" loading="lazy">
+            <span class="category-shade"></span><span class="category-copy"><strong>Off the clock</strong><small>Everyday favourites</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="#featured" onclick="setCategory('basketball'); return false;">
+            <img src="images/sneekers4.jpeg" alt="" loading="lazy">
+            <span class="category-shade"></span><span class="category-copy"><strong>Game time</strong><small>Basketball</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card" href="#featured" onclick="setCategory('limited'); return false;">
+            <img src="images/sneekers6.jpeg" alt="" loading="lazy">
+            <span class="category-shade"></span><span class="category-copy"><strong>Not for everyone</strong><small>Limited drops</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="container" id="featured">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">From the SaluBàtà archive</p>
+            <h2>Current rotation<span>.</span></h2>
+          </div>
+          <p class="section-aside">A small, considered collection.<br>Big on comfort. Easy on everything.</p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="running" aria-pressed="false">Running</button>
+          <button class="filter-btn" data-filter="lifestyle" aria-pressed="false">Lifestyle</button>
+          <button class="filter-btn" data-filter="basketball" aria-pressed="false">Basketball</button>
+          <button class="filter-btn" data-filter="limited" aria-pressed="false">Limited</button>
+        </div>
+
+        <div class="discovery-controls">
+          <p class="results-count" id="results-count" aria-live="polite"></p>
+          <div class="filter-fields">
+            <label>Min price <span class="price-input"><span>$</span><input id="min-price" type="number" min="0" step="1" inputmode="numeric" aria-label="Minimum price"></span></label>
+            <label>Max price <span class="price-input"><span>$</span><input id="max-price" type="number" min="0" step="1" inputmode="numeric" aria-label="Maximum price"></span></label>
+            <label>Sort by
+              <select id="sort-products" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="newest">Newest</option>
+              </select>
+            </label>
+            <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+          </div>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+      </div>
+
+      <section class="promo-banner" aria-labelledby="promo-title">
+        <div class="promo-content">
+          <p class="promo-kicker">Archive note · 001</p>
+          <h2 id="promo-title">Wear them out.<br>Write your <span>own story.</span></h2>
+          <p>Complimentary standard shipping on orders over $150.</p>
+          <button class="btn btn-primary promo-cta" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Find your pair <span aria-hidden="true">↗</span></button>
+        </div>
+        <img src="images/sneekers5.jpeg" alt="Trail-ready sneakers from the collection" loading="lazy">
+      </section>
+
+      <section class="container arrivals-section" aria-labelledby="arrivals-title">
+        <div class="section-header">
+          <div><p class="section-eyebrow">Fresh off the shelf</p><h2 id="arrivals-title">Just landed<span>.</span></h2></div>
+          <button class="text-link" onclick="clearFilters(); document.getElementById('featured').scrollIntoView({behavior:'smooth'})">View all footwear <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="arrivals-grid" class="products-grid"></div>
+      </section>
+
+      <section class="benefits-section" aria-label="Shopping information">
+        <div class="container benefits-grid">
+          <article class="benefit"><span class="benefit-icon" aria-hidden="true">↗</span><div><h3>Shipping, up front</h3><p>Free standard shipping over $150. Otherwise $9.99.</p></div></article>
+          <article class="benefit"><span class="benefit-icon" aria-hidden="true">♡</span><div><h3>Your cart stays yours</h3><p>Items are saved on this device between visits.</p></div></article>
+          <article class="benefit"><span class="benefit-icon" aria-hidden="true">◎</span><div><h3>Demo checkout</h3><p>Browse and place a test order. No payment is collected.</p></div></article>
+        </div>
+      </section>
+
+      <section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+        <div class="container newsletter-inner">
+          <div><p class="section-eyebrow">A note from us</p><h2 id="newsletter-title">Good things, occasionally.</h2><p>New arrivals, small stories, and the odd reason to take the long way home.</p></div>
+          <form id="newsletter-form" class="newsletter-form">
+            <label class="visually-hidden" for="newsletter-email">Email address</label>
+            <div class="newsletter-fields"><input id="newsletter-email" type="email" placeholder="Your email address" autocomplete="email" required><button class="btn btn-primary" type="submit">Keep me posted</button></div>
+            <p class="newsletter-feedback" id="newsletter-feedback" role="status" aria-live="polite">Newsletter signup is a demo; your email will not be sent or stored.</p>
+          </form>
+        </div>
+      </section>
+    </section>
+
+    <!-- ========== PRODUCT DETAIL ========== -->
+    <section id="view-product" class="view">
+      <div class="container product-page pdp">
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+          <a href="#" onclick="showView('home'); return false;">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="#" id="breadcrumb-category" onclick="setCategory(currentProduct ? currentProduct.category : 'all'); return false;">Collections</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-name" aria-current="page">Product</span>
+        </nav>
+
+        <div class="product-layout pdp-layout">
+          <!-- Gallery -->
+          <div class="product-gallery pdp-gallery" aria-roledescription="carousel" aria-label="Product photos">
+            <div id="thumbnails" class="thumbnails pdp-thumbs"></div>
+            <div class="pdp-stage">
+              <div class="main-image-frame pdp-frame" id="pdp-frame">
+                <div class="pdp-track" id="pdp-track" tabindex="0" aria-label="Product photos, use arrow keys to browse"></div>
+                <div class="img-placeholder hidden" id="main-placeholder">Photo coming soon</div>
+              </div>
+              <span class="pdp-tag hidden" id="pdp-tag"></span>
+              <div class="pdp-stage-nav">
+                <button type="button" class="pdp-arrow" id="pdp-prev" onclick="stepImage(-1)" aria-label="Previous photo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="pdp-counter" id="pdp-counter" aria-live="polite">1 of 1</span>
+                <button type="button" class="pdp-arrow" id="pdp-next" onclick="stepImage(1)" aria-label="Next photo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buy box: styled like a shoebox end label -->
+          <div class="product-info pdp-buy">
+            <div class="pdp-label">
+              <div class="pdp-label-head">
+                <p class="brand" id="product-brand">SaluBàtà</p>
+                <p class="pdp-style" id="pdp-style">Style SB-001</p>
+              </div>
+              <h1 id="product-title">Product Name</h1>
+
+              <div class="price-row pdp-price">
+                <span class="price" id="product-price">$0.00</span>
+                <span class="original-price hidden" id="product-original"></span>
+                <span class="discount-badge hidden" id="product-discount"></span>
+              </div>
+              <p class="pdp-save hidden" id="pdp-save"></p>
+
+              <div class="option-block pdp-option">
+                <div class="pdp-option-head">
+                  <p class="option-label" id="color-label">Colour: <strong id="color-name"></strong></p>
+                </div>
+                <div class="color-options" id="color-options" role="radiogroup" aria-labelledby="color-label"></div>
+              </div>
+
+              <div class="option-block pdp-option" id="size-block">
+                <div class="pdp-option-head">
+                  <p class="option-label" id="size-label">Size (EU)<span id="size-picked"></span></p>
+                  <button type="button" class="pdp-link" onclick="openAccordion('acc-fit')">Size guide</button>
+                </div>
+                <div class="size-options pdp-sizes" id="size-options" role="radiogroup" aria-labelledby="size-label" aria-describedby="size-error"></div>
+                <p class="pdp-error" id="size-error" role="alert"></p>
+                <p class="pdp-fit-note">Runs true to size. Between sizes? Go half up, or one full size up for wide feet.</p>
+              </div>
+
+              <div class="product-actions pdp-actions" id="pdp-actions">
+                <div class="qty-selector" aria-label="Quantity">
+                  <button class="qty-btn" type="button" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+                  <span id="qty-value" class="qty-value" aria-live="polite">1</span>
+                  <button class="qty-btn" type="button" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="btn btn-primary btn-add pdp-cta" id="pdp-cta" onclick="addToCart()">
+                  <span class="pdp-cta-text" id="pdp-cta-text">Choose a size</span>
+                  <span class="pdp-cta-price" id="pdp-cta-price"></span>
+                </button>
+                <button class="wishlist-btn" id="wishlist-btn" onclick="toggleWishlist()" aria-label="Add to wishlist" aria-pressed="false">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="pdp-ship" id="pdp-ship">
+                <p id="pdp-ship-text">Free standard shipping on orders over $150.</p>
+                <div class="pdp-meter" aria-hidden="true"><span id="pdp-meter-fill"></span></div>
+              </div>
+            </div>
+
+            <div class="pdp-accordions">
+              <details class="pdp-acc" id="acc-details" open>
+                <summary>Details</summary>
+                <div class="pdp-acc-body">
+                  <p class="product-desc" id="product-desc">Description</p>
+                  <ul class="pdp-specs" id="pdp-specs"></ul>
+                </div>
+              </details>
+              <details class="pdp-acc" id="acc-fit">
+                <summary>Size guide</summary>
+                <div class="pdp-acc-body">
+                  <p>Measure your foot from heel to longest toe, then match it below. Conversions are approximate.</p>
+                  <div class="pdp-table-wrap"><table class="pdp-size-table" id="pdp-size-table"></table></div>
+                </div>
+              </details>
+              <details class="pdp-acc" id="acc-ship">
+                <summary>Shipping</summary>
+                <div class="pdp-acc-body">
+                  <p>Free standard shipping on orders over $150. Otherwise $9.99, shown before you place your order.</p>
+                  <p>This is a demo store: no payment details are collected.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <section class="related-section" aria-labelledby="related-title">
+          <div class="section-header"><div><h2 id="related-title">Complete the rotation<span>.</span></h2></div></div>
+          <div id="related-products" class="products-grid related-grid"></div>
+        </section>
+      </div>
+
+      <!-- Sticky buy bar (shown when the main button scrolls out of view) -->
+      <div class="pdp-sticky" id="pdp-sticky" aria-hidden="true">
+        <div class="container pdp-sticky-inner">
+          <img id="pdp-sticky-img" src="" alt="">
+          <div class="pdp-sticky-meta">
+            <strong id="pdp-sticky-name"></strong>
+            <span id="pdp-sticky-price"></span>
+          </div>
+          <button type="button" class="btn btn-primary btn-add pdp-sticky-cta" id="pdp-sticky-cta" tabindex="-1" onclick="stickyAdd()">Choose a size</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CHECKOUT ========== -->
+    <section id="view-checkout" class="view">
+      <div class="container checkout-page">
+        <button class="back-link" onclick="showView('home')">← Back to Shop</button>
+        <h1 class="checkout-title">Checkout</h1>
+
+        <div class="checkout-layout">
+          <div class="checkout-form">
+            <h2>Shipping Information</h2>
+            <form id="checkout-form" onsubmit="placeOrder(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name">First Name</label>
+                  <input type="text" id="first-name" required placeholder="John">
+                </div>
+                <div class="form-group">
+                  <label for="last-name">Last Name</label>
+                  <input type="text" id="last-name" required placeholder="Doe">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label for="address">Address</label>
+                <input type="text" id="address" required placeholder="123 Main St">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input type="text" id="city" required placeholder="New York">
+                </div>
+                <div class="form-group">
+                  <label for="zip">ZIP Code</label>
+                  <input type="text" id="zip" required placeholder="10001">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" required>
+                  <option value="">Select country</option>
+                  <option value="US">United States</option>
+                  <option value="NG">Nigeria</option>
+                  <option value="CA">Canada</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="demo-payment-note"><strong>Demo checkout</strong><span>No payment details are requested or processed.</span></div>
+              <button type="submit" class="btn btn-primary btn-full btn-place-order">Place Demo Order</button>
+            </form>
+          </div>
+
+          <aside class="order-summary">
+            <h2>Order Summary</h2>
+            <div id="checkout-items" class="checkout-items"></div>
+            <div class="summary-totals">
+              <div class="summary-row"><span>Subtotal</span><span id="checkout-subtotal">$0.00</span></div>
+              <div class="summary-row"><span>Shipping</span><span id="checkout-shipping">$0.00</span></div>
+              <div class="summary-row total"><span>Total</span><span id="checkout-total">$0.00</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="modal-content">
+      <div class="modal-icon">✓</div>
+      <h2 id="order-title">Demo order placed</h2>
+      <p id="order-message">Thank you for your purchase</p>
+      <button class="btn btn-primary" onclick="closeOrderModal()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="quick-add-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quick-add-title">
+    <div class="modal-content quick-add-content">
+      <button class="quick-add-close" id="quick-add-close" aria-label="Close size selection">&times;</button>
+      <p class="section-eyebrow">Make it yours</p>
+      <h2 id="quick-add-title">Choose your size</h2>
+      <p id="quick-add-product" class="quick-add-product"></p>
+      <p class="quick-add-label">Choose a size</p>
+      <div id="quick-add-sizes" class="size-options quick-add-sizes"></div>
+      <p class="quick-add-label">Choose a color</p>
+      <div id="quick-add-colors" class="color-options quick-add-colors" role="group" aria-label="Available colors"></div>
+      <p class="quick-add-error" id="quick-add-error" role="alert"></p>
+      <button class="btn btn-primary btn-full" id="quick-add-confirm">Add to cart</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a href="#" class="footer-logo" onclick="showView('home'); return false;">SaluBàtà<span>.</span></a><p>Considered footwear for everywhere life takes you.</p></div>
+      <div class="footer-column"><h2>Shop</h2><a href="#featured" onclick="setCategory('all'); return false;">All footwear</a><a href="#featured" onclick="setCategory('running'); return false;">Running</a><a href="#featured" onclick="setCategory('lifestyle'); return false;">Lifestyle</a></div>
+      <div class="footer-column"><h2>Explore</h2><a href="#featured" onclick="setCategory('basketball'); return false;">Basketball</a><a href="#featured" onclick="setCategory('limited'); return false;">Limited drops</a><a href="#newsletter">Newsletter</a></div>
+      <div class="footer-column"><h2>Contact</h2><a href="mailto:hello@salubata.example">Email us</a><a href="#newsletter">Get in touch</a></div>
+      <div class="footer-note"><p>Demo storefront. Replace the placeholder email with your real contact before launch; policies and payment processing are not configured.</p><p>&copy; 2026 SaluBàtà.</p></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
