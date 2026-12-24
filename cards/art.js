@@ -215,7 +215,62 @@ const DESIGNS = [
     },
   },
   {
-    id: 'bauble', name: 'Big bauble', ground: '#ff6fae', text: INK, title: '#ffffff',
+    id: 'coast', name: 'Coastal Road', ground: '#ff6fae', text: INK, title: '#ffffff', outline: true,
+    message: 'Smooth road, sea breeze and plenty of joy. Safe journey into 2027!',
+    draw(c, photo) {
+      c.fillStyle = '#ffdf7a'; c.fillRect(0, 0, W, 340)
+      disc(c, 250, 210, 190, '#ffe9a3'); disc(c, 250, 210, 118, '#ffffff')
+      for (const [x, y, s2] of [[30, 40, 0.8], [440, 60, 0.9]]) { c.save(); c.translate(x, y); c.scale(s2, s2); shape(c, '#ffffff', 'M20 80a34 34 0 0 1 10-66 52 52 0 0 1 96-10 40 40 0 0 1 44 76z'); c.restore() }
+      // The Atlantic, the beach and the grass.
+      c.fillStyle = '#17a5b8'; c.fillRect(0, 336, W, 470)
+      shape(c, '#0f8ba0', 'M0 336H560L300 520H0z')
+      shape(c, '#8fe3e6', 'M548 336C480 400 380 440 330 520 270 600 210 640 120 800H1080V336z')
+      shape(c, '#ffe6b0', 'M556 336C500 400 410 450 366 530 310 610 262 660 184 800H1080V336z')
+      shape(c, '#2fae5f', 'M640 336L1080 520V336z')
+      for (const [x, y, w] of [[40, 380, 90], [210, 366, 60], [330, 392, 70], [90, 440, 80], [20, 640, 90], [40, 740, 70]]) shape(c, null, `M${x} ${y}q${w / 4}-14 ${w / 2} 0t${w / 2} 0`, '#ffffff', 7)
+      // The road runs to the horizon.
+      shape(c, '#4b4356', 'M586 336H632L1080 640V800H262z')
+      shape(c, null, 'M586 336L262 800M632 336L1080 640', '#ffffff', 9)
+      for (const [a, b, q, d, w] of [[606, 366, 602, 392, 5], [597, 418, 588, 458, 8], [579, 496, 563, 556, 12], [548, 610, 524, 700, 17], [508, 750, 494, 800, 21]]) { c.lineCap = 'butt'; shape(c, null, `M${a} ${b}L${q} ${d}`, '#ffcf3f', w); c.lineCap = 'round' }
+      // Palm trees with lights round their trunks.
+      const bulbs = ['#ffcf3f', '#ff4d6d', '#ffffff', '#3d5afe']
+      for (const [x, y, k] of [[690, 372, 0.34], [764, 416, 0.5], [1010, 560, 1.05]]) {
+        c.save(); c.translate(x, y); c.scale(k, k)
+        shape(c, null, 'M0 0C16-90-10-170 6-262', INK, 40); shape(c, null, 'M0 0C16-90-10-170 6-262', '#a8713c', 26)
+        for (let i = 0; i < 8; i++) disc(c, (i % 2 ? 11 : -7) + 2, -18 - i * 30, 9, bulbs[i % 4])
+        for (let i = 0; i < 7; i++) { c.save(); c.translate(6, -264); c.rotate(-2.7 + i * 0.75); shape(c, i % 2 ? '#19a974' : '#12804f', 'M0 0C40-50 110-50 150 4 110-18 50-14 0 0z', INK, 6); c.restore() }
+        star(c, 6, -290, 40, 5, 0.45, '#ffcf3f'); c.restore()
+      }
+      // A billboard: a Christmas scene, or the visitor's photo.
+      for (const x of [720, 940]) { box(c, x, 262, 18, 200, 3, '#c9bfd4', INK, 6) }
+      const board = new Path2D(); board.roundRect(638, 40, 392, 230, 14)
+      if (photo) photoIn(c, board, photo, 638, 40, 392, 230)
+      else {
+        c.fillStyle = '#12804f'; c.fill(board); c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = '800 52px Bricolage'; c.fillText('Coastal Road', 834, 118)
+        c.font = '700 34px Bricolage'; c.fillText('Lagos to Calabar', 834, 166); star(c, 716, 218, 28, 5, 0.45, '#ffcf3f'); star(c, 834, 218, 28, 5, 0.45, '#ff6fae'); star(c, 952, 218, 28, 5, 0.45, '#ffcf3f')
+      }
+      c.lineWidth = 11; c.strokeStyle = INK; c.stroke(board)
+      for (let i = 0; i < 10; i++) disc(c, 656 + i * 39.5, 40, 9, bulbs[i % 4], INK, 4)
+      // A cow surfing in a Santa hat.
+      c.save(); c.translate(150, 588); c.rotate(-0.12)
+      shape(c, '#ffffff', 'M-150 66C-90 20-40 90 20 60 80 34 110 84 156 62 150 110-140 116-150 66z'); shape(c, '#ff4d6d', 'M-128 44C-60 74 70 74 146 22 130 84-90 100-128 44z', INK, 7)
+      shape(c, null, 'M-100 54C-40 72 60 70 122 40', '#ffcf3f', 7); c.restore()
+      cow(c, 140, 566, 0.82, '#8a5a2c')
+      c.save(); c.translate(238, 474); c.rotate(-0.15); shape(c, '#d11f45', 'M-34 14C-34-30 4-52 44-32 26-30 26-10 30 14z', INK, 6); box(c, -42, 6, 80, 18, 9, '#fff', INK, 5); disc(c, 48, -30, 11, '#fff', INK, 5); c.restore()
+      // The family car from behind, with the tree on the roof.
+      c.save(); c.translate(738, 640)
+      c.save(); c.translate(-6, -122); c.rotate(-1.5); c.scale(0.92, 0.92); tree(c, 0, 0, 1); c.restore()
+      box(c, -114, 62, 48, 62, 12, INK); box(c, 66, 62, 48, 62, 12, INK)
+      shape(c, '#3d5afe', 'M-84-84H84Q98-84 104-70L128 0Q134 10 134 26V78Q134 92 120 92H-120Q-134 92-134 78V26Q-134 10-128 0L-104-70Q-98-84-84-84z', INK, 9)
+      shape(c, '#d9f1ff', 'M-76-64H76L96-6H-96z', INK, 7)
+      for (const [x, f] of [[-40, '#7a4a2b'], [36, '#5c3620']]) { disc(c, x, -18, 19, f); shape(c, '#d11f45', `M${x - 21} -22C${x - 16} -46 ${x + 10} -52 ${x + 26} -42L${x + 21} -22z`); box(c, x - 23, -26, 46, 8, 4, '#fff') }
+      box(c, -124, 24, 48, 28, 7, '#ff4d6d', INK, 6); box(c, 76, 24, 48, 28, 7, '#ff4d6d', INK, 6)
+      box(c, -58, 34, 116, 42, 7, '#fff', INK, 6); c.fillStyle = INK; c.textAlign = 'center'; c.font = '800 22px Bricolage'; c.fillText('JOY-2027', 0, 63); c.restore()
+      c.fillStyle = this.ground; c.fillRect(0, 790, W, H - 790)
+    },
+  },
+  {
+    id: 'bauble', retired: true, outline: true, name: 'Big bauble', ground: '#ff6fae', text: INK, title: '#ffffff',
     message: 'Wishing you joy, rest and plenty of laughter this season.',
     draw(c, photo) {
       c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
@@ -395,7 +450,7 @@ function drawCard(canvas, card, photo) {
 
   let y = top + Math.max(0, (bottom - top - height) / 2) + title * 0.78
   c.font = titleFont.replace('$', title); c.fillStyle = design.title
-  if (design.id === 'bauble') { c.lineWidth = 16; c.strokeStyle = INK; c.strokeText(card.title, W / 2, y) }
+  if (design.outline) { c.lineWidth = 16; c.strokeStyle = INK; c.strokeText(card.title, W / 2, y) }
   c.fillText(card.title, W / 2, y)
   y += title * 0.17
   c.fillStyle = design.text
