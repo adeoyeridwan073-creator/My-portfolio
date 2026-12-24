@@ -13,8 +13,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- This page only gives sent cards their own preview picture. The card opens on the main page. -->
-<script>location.replace('../' + location.hash)</script>
+<!-- This page only gives sent cards their own preview picture. The card opens on the main page.
+     Raise the number when cards are added, so nobody is shown an older saved copy. -->
+<script>location.replace('../?v=5' + location.hash)</script>
 </head>
 <body><a href="../">Open the card maker</a></body>
 </html>
