@@ -1,4 +1,12 @@
 const HOME = 'https://adeoyeridwan073-creator.github.io/My-portfolio/cards/'
+// Counts visits and cards with GoatCounter, without cookies. Only the name of what happened is sent:
+// never the names, the message, the photo or the link. Nothing is counted while the code is empty.
+const COUNTER = 'kwickbox'
+function count(name, visit) {
+  if (!COUNTER) return
+  const dot = new Image(); dot.referrerPolicy = 'no-referrer'
+  dot.src = `https://${COUNTER}.goatcounter.com/count?${new URLSearchParams({ p: name, t: name, e: visit ? '0' : '1', rnd: Math.random().toString(36).slice(2) })}`
+}
 const TITLES = ['Merry Christmas', 'Happy New Year 2027', 'Season’s greetings']
 // What the card says until the visitor writes their own words. Christmas cards each have their own.
 const WORDS = {
@@ -150,17 +158,19 @@ function startMaker() {
   }
   $('remove-photo').onclick = () => { photo = null; say('Photo removed.'); refresh(); $('photo').focus() }
 
+  $('send').onclick = () => count(`card-sent-${card.design}`)
   const probe = new File([''], 'card.jpg', { type: 'image/jpeg' })
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [probe] }))
   $('share').hidden = !canShare
   $('share').onclick = async () => {
     const file = new File([await picture()], 'christmas-card.jpg', { type: 'image/jpeg' })
-    try { await navigator.share({ files: [file] }) } catch (error) { if (error.name !== 'AbortError') say('Sharing did not work here. Save the picture, then send it from your photos.') }
+    try { await navigator.share({ files: [file] }); count('picture-shared') } catch (error) { if (error.name !== 'AbortError') say('Sharing did not work here. Save the picture, then send it from your photos.') }
   }
   $('save').onclick = async () => {
     const link = document.createElement('a')
     link.href = URL.createObjectURL(await picture()); link.download = 'christmas-card.jpg'; link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+    count('picture-saved')
     say('Saved. Look in your downloads or photos.')
   }
   pickDesign(card.design)
@@ -177,6 +187,7 @@ function showReceived(data) {
   if (design.picture) { loadPicture(smallOf(design)).then(again, () => {}); loadCard(design).then(() => { began = performance.now(); again() }, () => {}) }
   $('received-card').setAttribute('aria-label', describe(data))
   $('envelope').onclick = () => {
+    count('card-opened')
     $('envelope').classList.add('open'); $('envelope').disabled = true
     setTimeout(() => { $('envelope').hidden = true; $('opened').hidden = false; $('opened').focus(); began = performance.now(); show($('received-card'), data, null) }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650)
   }
@@ -188,7 +199,7 @@ async function start() {
   const sky = $('flyer').getContext('2d'); sky.lineJoin = 'round'; sky.lineCap = 'round'; flyer(sky, 40, 40, 1.13)
   const received = location.hash.startsWith('#card-') ? decode(location.hash.slice(6)) : readLink(location.hash.slice(1))
   if (received) showReceived(received)
-  else startMaker()
+  else { startMaker(); count('/cards/', true) }
 }
 addEventListener('hashchange', () => location.reload())
 start()
