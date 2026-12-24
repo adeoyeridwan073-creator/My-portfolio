@@ -82,8 +82,8 @@ let began = 0
 function refresh() {
   show($('card'), card, photo)
   $('card').setAttribute('aria-label', describe(card))
-  const hello = `${HELLOS[TITLES.indexOf(card.title)]}${card.to.trim() ? `, ${card.to.trim()}` : ''}!`
-  $('send').href = `https://wa.me/?text=${encodeURIComponent(`${hello} I made you a card. Tap to open it:\n${linkFor(card)}`)}`
+  $('send').href = `https://wa.me/?text=${encodeURIComponent(`${greet()}\n${linkFor(card)}`)}`
+  $('link').hidden = true
   $('left').textContent = `${LIMITS.message - card.message.length} letters left`
   $('photo-note').hidden = !photo
   $('remove-photo').hidden = !photo
@@ -99,6 +99,16 @@ async function picture() {
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.93))
 }
 function say(text) { $('status').textContent = text }
+// Some apps, Snapchat and Instagram among them, open pages in their own small browser where the newer way to copy is blocked.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true } catch {}
+  const box = document.createElement('textarea'); box.value = text; box.readOnly = true; box.style.cssText = 'position:fixed;top:0;opacity:0'
+  document.body.append(box); box.select(); box.setSelectionRange(0, text.length)
+  let done = false
+  try { done = document.execCommand('copy') } catch {}
+  box.remove(); return done
+}
+const greet = () => `${HELLOS[TITLES.indexOf(card.title)]}${card.to.trim() ? `, ${card.to.trim()}` : ''}! I made you a card. Tap to open it:`
 
 function suggestWords() {
   if (wroteOwn) return
@@ -160,6 +170,17 @@ function startMaker() {
   $('remove-photo').onclick = () => { photo = null; say('Photo removed.'); refresh(); $('photo').focus() }
 
   $('send').onclick = () => count(`card-sent-${card.design}`)
+  $('other').hidden = !navigator.share
+  if (!navigator.share) $('copy').textContent = 'Copy the link for Snapchat'
+  $('other').onclick = async () => {
+    try { await navigator.share({ text: greet(), url: linkFor(card) }); count(`card-shared-${card.design}`) } catch (error) { if (error.name !== 'AbortError') say('That did not work here. Copy the link instead.') }
+  }
+  $('copy').onclick = async () => {
+    const link = linkFor(card)
+    count('link-copied')
+    if (await copyText(link)) return say('Copied. Now paste it in Snapchat, Instagram, a text or anywhere.')
+    $('link').value = link; $('link').hidden = false; $('link').focus(); $('link').select(); say('Press and hold the link above to copy it.')
+  }
   const probe = new File([''], 'card.jpg', { type: 'image/jpeg' })
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [probe] }))
   $('share').hidden = !canShare
@@ -187,6 +208,14 @@ function showReceived(data) {
   again()
   if (design.picture) { loadPicture(smallOf(design)).then(again, () => {}); loadCard(design).then(() => { began = performance.now(); again() }, () => {}) }
   $('received-card').setAttribute('aria-label', describe(data))
+  $('tell').onclick = async () => {
+    const told = (text) => { $('told').textContent = text }
+    if (navigator.share) {
+      try { await navigator.share({ text: 'Make a free Christmas card and send it to someone:', url: HOME }); count('page-shared'); return } catch (error) { if (error.name === 'AbortError') return }
+    }
+    count('page-shared')
+    told(await copyText(HOME) ? 'Link copied. Paste it anywhere.' : HOME)
+  }
   $('envelope').onclick = () => {
     count('card-opened')
     $('envelope').classList.add('open'); $('envelope').disabled = true

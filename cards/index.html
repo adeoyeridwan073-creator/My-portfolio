@@ -77,7 +77,9 @@ textarea{min-height:124px;resize:vertical;display:block}
 .button:hover{background:#f0f2ff}
 .main{background:var(--blue);color:#fff}
 .main:hover{background:var(--blue-dark)}
-#status{min-height:1.5em;font-weight:700;margin:10px 0 0}
+#status,#told{min-height:1.5em;font-weight:700;margin:10px 0 0}
+.actions .link{grid-column:1/-1}
+.wide{width:100%}
 #photo-note{background:var(--yellow);border-radius:14px;padding:14px 16px;margin:0}
 #received{text-align:center;padding-bottom:56px}
 #envelope{position:relative;display:block;width:min(440px,100%);aspect-ratio:1.4;margin:12px auto 0;padding:0;border:0;background:none;cursor:pointer}
@@ -114,7 +116,7 @@ footer{padding-block:24px;font-size:1rem}
 </header>
   <div class="hero">
     <div id="intro"><h1>Make a Christmas card and send it free</h1>
-    <p class="lead">Pick a card, add your words, send it on WhatsApp. No sign-up.</p></div>
+    <p class="lead">Pick a card, add your words, send it on WhatsApp, Snapchat or anywhere. No sign-up.</p></div>
     <h1 id="from-who" hidden></h1>
     <canvas id="flyer" width="1160" height="460" role="img" aria-label="Two flying cows pull a yellow car full of gifts"></canvas>
   </div>
@@ -139,9 +141,12 @@ footer{padding-block:24px;font-size:1rem}
           <button class="plain" id="remove-photo" type="button" hidden>Remove it</button>
         </div>
         <div class="actions">
-          <p id="photo-note" hidden>Your photo is only in the picture, not in the WhatsApp link. Share or save the picture to send it with the photo.</p>
+          <p id="photo-note" hidden>Your photo is only in the picture, not in the link. Share or save the picture to send it with the photo.</p>
           <p class="small" id="wait">In WhatsApp, wait a few seconds until the picture shows above your message. Then press send.</p>
           <a class="button main" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="button" id="other" type="button" hidden>Send on Snapchat or another app</button>
+          <button class="button" id="copy" type="button">Copy the link</button>
+          <input class="link" id="link" type="text" readonly aria-label="Link to your card" hidden>
           <button class="button" id="share" type="button" hidden>Share the picture</button>
           <button class="button" id="save" type="button">Save the picture</button>
         </div>
@@ -162,6 +167,8 @@ footer{padding-block:24px;font-size:1rem}
     <div class="opened" id="opened" tabindex="-1" hidden>
       <canvas id="received-card" width="1080" height="1350" role="img"></canvas>
       <a class="button main" href="./">Make your own, free</a>
+      <button class="button wide" id="tell" type="button">Tell your friends about it</button>
+      <p id="told" role="status"></p>
     </div>
   </section>
 </main>
@@ -169,8 +176,8 @@ footer{padding-block:24px;font-size:1rem}
   <div><h2>Kwickbox built this card maker</h2><p>We make websites and web apps for small businesses. If you like how this works, we can build something for yours.</p></div>
   <a class="button" href="https://adeoyeridwan073-creator.github.io/My-portfolio/#contact">Talk to us</a>
 </section></div>
-<footer>Your names, message and photo are not saved by us. The WhatsApp link holds the words of your card, so anyone with that link can read it. We count visits and cards sent, but not who sent them.</footer>
-<script src="art.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<footer>Your names, message and photo are not saved by us. The link holds the words of your card, so anyone with that link can read it. We count visits and cards sent, but not who sent them.</footer>
+<script src="art.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
