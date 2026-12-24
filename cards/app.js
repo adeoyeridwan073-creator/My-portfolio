@@ -33,7 +33,7 @@ function describe(data) {
 function refresh() {
   drawCard($('card'), card, photo)
   $('card').setAttribute('aria-label', describe(card))
-  const link = `${HOME}#card-${encode(card)}`
+  const link = `${HOME}open/#card-${encode(card)}`
   $('send').href = `https://wa.me/?text=${encodeURIComponent(`${card.to ? `${card.to}, I` : 'I'} made you a card. Open it here: ${link}`)}`
   $('left').textContent = `${LIMITS.message - card.message.length} letters left`
   $('photo-note').hidden = !photo
