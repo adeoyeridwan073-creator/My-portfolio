@@ -22,6 +22,7 @@ class ContactSubmissionTests(TestCase):
         self.assertContains(response, "https://adeoyeridwan073-creator.github.io/My-portfolio/shop/")
         self.assertContains(response, "https://adeoyeridwan073-creator.github.io/My-portfolio/roadrescue/")
         self.assertContains(response, "https://adeoyeridwan073-creator.github.io/My-portfolio/school/")
+        self.assertContains(response, "https://adeoyeridwan073-creator.github.io/My-portfolio/solar/")
         self.assertContains(response, "https://www.oyealuminium.com")
         self.assertContains(response, "/static/adeoye-ridwan.jpeg")
         self.assertContains(response, 'aria-label="Social links"')
