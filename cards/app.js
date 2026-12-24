@@ -30,8 +30,20 @@ function describe(data) {
   return `${data.title}. ${data.to ? `Dear ${data.to}, ` : ''}${data.message}${data.from ? ` Love, ${data.from}` : ''}`
 }
 
+// Plays a card that has something moving in it, for as long as it is the one on show.
+let playing = 0
+function show(canvas, data, picture) {
+  cancelAnimationFrame(playing)
+  drawCard(canvas, data, picture)
+  const design = DESIGNS.find((item) => item.id === data.design)
+  if (!design.moving || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const frame = (now) => { drawCard(canvas, data, picture, now - began); playing = requestAnimationFrame(frame) }
+  playing = requestAnimationFrame(frame)
+}
+let began = 0
+
 function refresh() {
-  drawCard($('card'), card, photo)
+  show($('card'), card, photo)
   $('card').setAttribute('aria-label', describe(card))
   const link = `${HOME}open/#card-${encode(card)}`
   $('send').href = `https://wa.me/?text=${encodeURIComponent(`${card.to ? `${card.to}, I` : 'I'} made you a card. Open it here: ${link}`)}`
@@ -41,8 +53,13 @@ function refresh() {
   $('photo-word').textContent = photo ? 'Change the photo' : 'Add a photo'
 }
 
-function picture() {
-  return new Promise((resolve) => $('card').toBlob(resolve, 'image/jpeg', 0.93))
+const chosen = () => DESIGNS.find((item) => item.id === card.design)
+async function picture() {
+  await loadCard(chosen()).catch(() => {})
+  // Drawn afresh, so a card with something moving is saved standing still.
+  const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1350
+  drawCard(canvas, card, photo)
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.93))
 }
 function say(text) { $('status').textContent = text }
 
@@ -54,7 +71,9 @@ function suggestWords() {
 
 function pickDesign(id) {
   card.design = id
+  began = performance.now()
   suggestWords()
+  loadCard(chosen()).then(() => { if (card.design === id) { began = performance.now(); refresh() } }, () => {})
   for (const button of document.querySelectorAll('[data-design]')) button.setAttribute('aria-pressed', button.dataset.design === id)
   refresh()
 }
@@ -65,9 +84,13 @@ function startMaker() {
     const button = document.createElement('button')
     button.type = 'button'; button.dataset.design = design.id
     const small = document.createElement('canvas'); small.width = 216; small.height = 270
-    const big = document.createElement('canvas'); big.width = 1080; big.height = 1350
-    drawCard(big, { ...card, design: design.id, message: '' }, null)
-    const context = small.getContext('2d'); context.imageSmoothingQuality = 'high'; context.drawImage(big, 0, 0, 216, 270)
+    const paint = () => {
+      const big = document.createElement('canvas'); big.width = 1080; big.height = 1350
+      drawCard(big, { ...card, title: TITLES[0], to: '', from: '', design: design.id, message: '' }, null)
+      const context = small.getContext('2d'); context.imageSmoothingQuality = 'high'; context.drawImage(big, 0, 0, 216, 270)
+    }
+    paint()
+    if (design.picture) loadPicture(smallOf(design)).then(() => { paint(); if (card.design === design.id) refresh() }, () => {})
     const name = document.createElement('span'); name.textContent = design.name
     button.append(small, name); button.onclick = () => pickDesign(design.id)
     return button
@@ -120,11 +143,14 @@ function showReceived(data) {
   document.title = data.from ? `${data.from} sent you a card` : 'You have a card'
   $('from-who').textContent = data.from ? `${data.from} sent you a card` : 'Someone sent you a card'
   $('for-who').textContent = data.to ? `For ${data.to}` : 'For you'
-  drawCard($('received-card'), data, null)
+  const design = DESIGNS.find((item) => item.id === data.design)
+  const again = () => { if ($('opened').hidden) drawCard($('received-card'), data, null); else show($('received-card'), data, null) }
+  again()
+  if (design.picture) { loadPicture(smallOf(design)).then(again, () => {}); loadCard(design).then(() => { began = performance.now(); again() }, () => {}) }
   $('received-card').setAttribute('aria-label', describe(data))
   $('envelope').onclick = () => {
     $('envelope').classList.add('open'); $('envelope').disabled = true
-    setTimeout(() => { $('envelope').hidden = true; $('opened').hidden = false; $('opened').focus() }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650)
+    setTimeout(() => { $('envelope').hidden = true; $('opened').hidden = false; $('opened').focus(); began = performance.now(); show($('received-card'), data, null) }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650)
   }
 }
 
