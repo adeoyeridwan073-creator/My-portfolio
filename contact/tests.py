@@ -20,7 +20,7 @@ class ContactSubmissionTests(TestCase):
         self.assertContains(response, "<h3>OYE Aluminum</h3>", html=False)
         self.assertContains(response, "<h3>RoadRescue NG</h3>", html=False)
         self.assertContains(response, "https://e-commerce-product-page-qbkn.vercel.app")
-        self.assertContains(response, "https://roadrescue-ng.vercel.app")
+        self.assertContains(response, "https://adeoyeridwan073-creator.github.io/My-portfolio/roadrescue/")
         self.assertContains(response, "https://www.oyealuminium.com")
         self.assertContains(response, "/static/adeoye-ridwan.jpeg")
         self.assertContains(response, 'aria-label="Social links"')
