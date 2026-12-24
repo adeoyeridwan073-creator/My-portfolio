@@ -1,0 +1,68 @@
+/* An ajo contribution card: pink card, one blue ink, a stamp for every payment. */
+@font-face { font-family: Ajo; font-weight: 400; font-display: swap; src: url(fonts/ajo-400.woff2) format("woff2"); }
+@font-face { font-family: Ajo; font-weight: 600; font-display: swap; src: url(fonts/ajo-600.woff2) format("woff2"); }
+@font-face { font-family: Ajo; font-weight: 800; font-display: swap; src: url(fonts/ajo-800.woff2) format("woff2"); }
+@font-face { font-family: AjoTall; font-weight: 700; font-display: swap; src: url(fonts/ajoc-700.woff2) format("woff2"); }
+@font-face { font-family: AjoTall; font-weight: 900; font-display: swap; src: url(fonts/ajoc-900.woff2) format("woff2"); }
+:root { color-scheme: light; --card: #f6c3d8; --ink: #2b1a8c; --late: #b5122b; --tall: AjoTall, "Arial Narrow", sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--card); color: var(--ink); font: 17px/1.35 Ajo, system-ui, sans-serif; }
+main { max-width: 720px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 24px 20px 0; display: flex; flex-direction: column; outline: 0; }
+h1, p { margin: 0; }
+h1 { font: 900 clamp(54px, 15vw, 92px)/.88 var(--tall); letter-spacing: -.01em; overflow-wrap: anywhere; }
+b { font-weight: 800; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 22px; font-size: 16px; }
+.sum { margin: 12px 0 20px; font-size: 18px; }
+.note { margin: 0 0 16px; padding: 10px 14px; border: 2px solid var(--ink); font-weight: 600; }
+.back { align-self: flex-start; display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: -12px; padding: 0; border: 0; background: none; font-weight: 600; }
+.back svg { width: 28px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { height: 50px; padding: 0; border-top: 1.5px solid var(--ink); text-align: center; font-weight: 600; font-size: 15px; }
+thead th { height: 30px; border-top: 0; }
+th:first-child { width: 34%; text-align: left; } th:last-child, td:last-child { width: 62px; }
+td button { width: 100%; min-height: 48px; padding: 0; border: 0; background: none; text-align: left; font-weight: 600; line-height: 1.15; }
+td:first-child { text-align: left; }
+td button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dot { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); vertical-align: middle; }
+.tag { display: inline-block; width: 54px; padding: 5px 0; border: 2px dashed var(--ink); font: 800 14px/1.2 Ajo, sans-serif; }
+.tag.late { border: 2px solid var(--late); background: #fff; color: var(--late); }
+
+.boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 18px 0 14px; }
+.box { position: relative; aspect-ratio: 1.14; border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center; text-align: center; }
+.box > span { position: absolute; left: 7px; top: 3px; font-size: 14px; font-weight: 600; }
+.box.open { border: 3px solid var(--late); background: #fff; color: var(--late); font-weight: 800; line-height: 1.1; }
+.box svg { width: 74%; height: auto; }
+.stamp { display: block; overflow: visible; }
+.stamp text { font-family: var(--tall); fill: var(--ink); text-anchor: middle; }
+.money { display: flex; justify-content: space-between; gap: 12px; }
+
+.strip { display: flex; justify-content: center; gap: 8px; margin: 30px -20px; overflow: hidden; }
+.strip .box { flex: none; width: 236px; aspect-ratio: 1; border-width: 2px; }
+.strip .box.open { border-width: 5px; font: 900 62px/1 var(--tall); }
+.strip .box > span { font: 600 18px/1.35 Ajo, sans-serif; left: 12px; top: 8px; color: var(--ink); }
+
+fieldset { margin: 34px 0 0; padding: 0; border: 0; border-bottom: 1.5px solid var(--ink); }
+legend { padding: 0 0 12px; font-weight: 600; font-size: 19px; }
+fieldset label { display: flex; align-items: center; gap: 16px; min-height: 82px; border-top: 1.5px solid var(--ink); cursor: pointer; }
+fieldset input { appearance: none; flex: none; width: 34px; height: 34px; margin: 0; border: 2px solid var(--ink); border-radius: 50%; }
+fieldset input:checked { background: var(--ink); }
+fieldset strong { display: block; font-size: 21px; font-weight: 800; }
+.text { display: block; margin-top: 22px; font-weight: 600; }
+.text input { display: block; width: 100%; min-height: 54px; margin-top: 6px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 0; background: #fff; font-size: 19px; }
+
+.paid { display: flex; justify-content: center; padding: 30px 0 34px; }
+.paid svg { width: min(84%, 400px); height: auto; transform: rotate(-9deg); animation: press .28s cubic-bezier(.2, .7, .2, 1); }
+@keyframes press { from { transform: rotate(-9deg) scale(1.12); opacity: 0; } }
+
+.foot { position: sticky; bottom: 0; margin: auto -20px 0; padding-top: 24px; }
+.foot .main { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 62px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); border: 0; background: var(--ink); color: #fff; font-size: 19px; font-weight: 800; }
+.foot .main:hover { background: #1d1066; }
+.link { display: block; width: 100%; min-height: 50px; border: 0; background: var(--card); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.idea { padding: 26px 0 8px; font-size: 16px; }
+@media (min-width: 700px) { main { padding-inline: 32px; } .foot, .strip { margin-inline: -32px; } .boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .paid svg { animation: none; } }

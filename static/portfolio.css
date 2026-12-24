@@ -772,6 +772,68 @@ h3 {
   transform: rotate(-5deg);
 }
 
+/* A contribution card with stamped boxes */
+.bg-violet { background: #b9a5ff; }
+
+.preview-ajo {
+  background: #f6c3d8;
+  color: #2b1a8c;
+}
+
+.ajo-boxes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ajo-boxes > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 62px;
+  border: 2px solid #2b1a8c;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.ajo-boxes span {
+  border: 0;
+  outline: 2px solid #2b1a8c;
+  outline-offset: -2px;
+  background: radial-gradient(circle, transparent 23px, #2b1a8c 23.5px, #2b1a8c 26px, transparent 26.5px);
+  font-size: 12px;
+}
+
+.ajo-boxes i:first-of-type {
+  border-color: #b5122b;
+  background: var(--white);
+  color: #b5122b;
+}
+
+.project-words {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-words > p:not(.project-tag) {
+  font-size: 17px;
+}
+
+@media (min-width: 641px) {
+  .project-card-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .project-card-wide > * {
+    flex: 1;
+  }
+}
+
 /* ================= 8. SERVICES ================= */
 
 .services-grid {
