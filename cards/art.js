@@ -372,7 +372,59 @@ const DESIGNS = [
     },
   },
   {
-    id: 'star', name: 'The first Christmas', ground: '#2a1d57', text: '#ffffff', title: '#ffe9a8',
+    id: 'theatre', name: 'National Theatre', ground: '#08402c', text: '#ffffff', title: '#ffcf3f',
+    message: 'The drums are out and the lights are on. Dance into Christmas with joy!',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      const bulbs = ['#ffcf3f', '#ff6fae', '#ffffff', '#5fe0a4', '#8fa2ff']
+      // Searchlights from behind the building.
+      for (const p of ['M200 520L40 0H190z', 'M330 520L300 0H440z', 'M750 520L640 0H780z', 'M880 520L890 0H1040z']) shape(c, '#0f5a3f', p)
+      const burst = (x, y, r, n, f, dot) => { for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; shape(c, null, `M${x + r * 0.45 * Math.cos(a)} ${y + r * 0.45 * Math.sin(a)}L${x + r * 0.84 * Math.cos(a)} ${y + r * 0.84 * Math.sin(a)}`, f, 7); disc(c, x + r * Math.cos(a), y + r * Math.sin(a), 8, dot) } }
+      burst(140, 130, 96, 12, '#ff6fae', '#ffffff'); burst(946, 140, 110, 14, '#8fa2ff', '#ffcf3f')
+      if (photo) { burst(540, 168, 214, 26, '#ffcf3f', '#ffffff'); photoDisc(c, photo, 540, 168, 142, '#ffcf3f', 12) }
+      else { burst(540, 160, 150, 20, '#ffcf3f', '#ffffff'); star(c, 540, 160, 76, 5, 0.45, '#ffffff') }
+      // The bowl: a roof that dips in the middle, with ribs that lean outwards.
+      const roof = (t) => 306 + 62 * (1 - (2 * t - 1) ** 2)
+      let edge = ''
+      for (let i = 0; i <= 24; i++) edge += `${i ? 'L' : 'M'}${70 + (940 * i) / 24} ${roof(i / 24)}`
+      shape(c, '#35594e', `${edge}L884 524Q540 566 196 524z`, INK, 9)
+      shape(c, null, 'M112 400Q540 486 968 400M150 462Q540 528 930 462', '#557d70', 6)
+      for (let i = 0; i <= 14; i++) {
+        const t = i / 14; const x1 = 70 + 940 * t; const x2 = 196 + 688 * t; const y1 = roof(t) - 34; const y2 = 526 + 20 * (1 - (2 * t - 1) ** 2)
+        const rib = `M${x1} ${y1}Q${x1 + (x2 - x1) * 0.28} ${(y1 + y2) / 2 + 24} ${x2} ${y2}`
+        shape(c, null, rib, INK, 28); shape(c, null, rib, '#fff7e6', 15)
+        disc(c, x1, y1 - 6, 12, bulbs[i % 5], INK, 5)
+      }
+      for (let i = 0; i < 28; i++) { const t = (i + 0.5) / 28; disc(c, 82 + 916 * t, roof(t) + 26, 7, bulbs[i % 5]) }
+      // The base, with its long windows and the name.
+      shape(c, '#fff7e6', 'M176 536H904L926 580H154z', INK, 8)
+      box(c, 128, 580, 824, 76, 6, '#d9cfbd', INK, 8)
+      for (let i = 0; i < 6; i++) { box(c, 148 + i * 34, 598, 24, 42, 4, '#ffcf3f'); box(c, 738 + i * 34, 598, 24, 42, 4, '#ffcf3f') }
+      box(c, 366, 588, 348, 60, 8, '#0b6b3f', INK, 6)
+      c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = '800 38px Bricolage'; c.fillText('National Theatre', 540, 631)
+      c.fillStyle = '#19a974'; c.fillRect(0, 654, W, 150)
+      shape(c, '#efe4cf', 'M400 656H680L800 800H280z')
+      tree(c, 118, 594, 1.06); tree(c, 962, 594, 1.06)
+      // Dancers in their Christmas clothes, and a talking drummer.
+      const dancer = (x, y, skin, cloth, trim, kind) => {
+        c.save(); c.translate(x, y); c.scale(0.8, 0.8)
+        shape(c, null, 'M-14 40L-22 78M14 40L26 74', INK, 17); shape(c, null, 'M-14 40L-22 78M14 40L26 74', skin, 9)
+        const arms = kind === 'drum' ? 'M-24-22L-54 8M24-22L52-2' : 'M-24-24L-58-62M24-24L58-58'
+        shape(c, null, arms, INK, 21); shape(c, null, arms, cloth, 12); for (const [a, b] of kind === 'drum' ? [[-54, 8], [52, -2]] : [[-58, -62], [58, -58]]) disc(c, a, b, 9, skin, INK, 4)
+        shape(c, cloth, kind === 'gele' ? 'M-26-36H26L46 52H-46z' : 'M-28-36H28L34 48H-34z', INK, 6); shape(c, null, kind === 'gele' ? 'M-36 20H36' : 'M0-32V6', trim, 7)
+        disc(c, 0, -62, 25, skin, INK, 6); shape(c, null, 'M-10-56q10 10 20 0', '#ffffff', 5)
+        if (kind === 'gele') shape(c, trim, 'M-28-70C-62-96-34-128-6-108 10-138 62-118 28-70 10-82-10-82-28-70z', INK, 6)
+        else shape(c, trim, 'M-27-70C-30-102 14-112 34-96L26-68z', INK, 6)
+        if (kind === 'drum') { shape(c, '#c47a3a', 'M34-10H94L74 16 94 44H34L54 16z', INK, 6); shape(c, null, 'M44-8L64 16 44 42M84-8L64 16 84 42', '#fff7e6', 4); shape(c, null, 'M52-2L84-30', INK, 7) }
+        c.restore()
+      }
+      dancer(290, 722, '#7a4a2b', '#ff6fae', '#ffcf3f', 'gele'); dancer(440, 730, '#5c3620', '#3d5afe', '#d11f45', 'drum')
+      dancer(640, 730, '#8a5736', '#ffffff', '#d11f45', 'cap'); dancer(786, 722, '#5c3620', '#ffcf3f', '#3d5afe', 'gele')
+      c.fillStyle = this.ground; c.fillRect(0, 790, W, H - 790)
+    },
+  },
+  {
+    id: 'star', retired: true, name: 'The first Christmas', ground: '#2a1d57', text: '#ffffff', title: '#ffe9a8',
     message: 'Unto us a child is born. May His peace fill your home this Christmas.',
     draw(c, photo) {
       c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
