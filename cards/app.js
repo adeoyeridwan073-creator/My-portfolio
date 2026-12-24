@@ -1,0 +1,138 @@
+const HOME = 'https://adeoyeridwan073-creator.github.io/My-portfolio/cards/'
+const TITLES = ['Merry Christmas', 'Happy New Year 2027', 'Season’s greetings']
+// What the card says until the visitor writes their own words. Christmas cards each have their own.
+const WORDS = {
+  [TITLES[1]]: 'May 2027 bring you peace, good health and plenty of good news.',
+  [TITLES[2]]: 'Wishing you rest, joy and time with the people you love.',
+}
+const LIMITS = { to: 24, from: 24, message: 180 }
+const $ = (id) => document.getElementById(id)
+
+const card = { design: 'bridge', title: TITLES[0], to: '', from: '', message: DESIGNS[0].message }
+let photo = null
+let wroteOwn = false
+
+// The card travels inside the link itself, after the #. Nothing is stored anywhere.
+function encode(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify([data.design, TITLES.indexOf(data.title), data.to, data.message, data.from]))
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+function decode(text) {
+  try {
+    const bytes = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0))
+    const [design, title, to, message, from] = JSON.parse(new TextDecoder().decode(bytes))
+    if (!DESIGNS.some((item) => item.id === design)) return null
+    return { design, title: TITLES[title] || TITLES[0], to: String(to).slice(0, LIMITS.to), message: String(message).slice(0, LIMITS.message), from: String(from).slice(0, LIMITS.from) }
+  } catch { return null }
+}
+
+function describe(data) {
+  return `${data.title}. ${data.to ? `Dear ${data.to}, ` : ''}${data.message}${data.from ? ` Love, ${data.from}` : ''}`
+}
+
+function refresh() {
+  drawCard($('card'), card, photo)
+  $('card').setAttribute('aria-label', describe(card))
+  const link = `${HOME}#card-${encode(card)}`
+  $('send').href = `https://wa.me/?text=${encodeURIComponent(`${card.to ? `${card.to}, I` : 'I'} made you a card. Open it here: ${link}`)}`
+  $('left').textContent = `${LIMITS.message - card.message.length} letters left`
+  $('photo-note').hidden = !photo
+  $('remove-photo').hidden = !photo
+  $('photo-word').textContent = photo ? 'Change the photo' : 'Add a photo'
+}
+
+function picture() {
+  return new Promise((resolve) => $('card').toBlob(resolve, 'image/jpeg', 0.93))
+}
+function say(text) { $('status').textContent = text }
+
+function suggestWords() {
+  if (wroteOwn) return
+  card.message = WORDS[card.title] || DESIGNS.find((item) => item.id === card.design).message
+  $('message').value = card.message
+}
+
+function pickDesign(id) {
+  card.design = id
+  suggestWords()
+  for (const button of document.querySelectorAll('[data-design]')) button.setAttribute('aria-pressed', button.dataset.design === id)
+  refresh()
+}
+
+function startMaker() {
+  $('designs').append(...DESIGNS.map((design) => {
+    const button = document.createElement('button')
+    button.type = 'button'; button.dataset.design = design.id
+    const small = document.createElement('canvas'); small.width = 216; small.height = 270
+    const big = document.createElement('canvas'); big.width = 1080; big.height = 1350
+    drawCard(big, { ...card, design: design.id, message: '' }, null)
+    const context = small.getContext('2d'); context.imageSmoothingQuality = 'high'; context.drawImage(big, 0, 0, 216, 270)
+    const name = document.createElement('span'); name.textContent = design.name
+    button.append(small, name); button.onclick = () => pickDesign(design.id)
+    return button
+  }))
+  $('titles').append(...TITLES.map((title) => {
+    const button = document.createElement('button')
+    button.type = 'button'; button.textContent = title; button.setAttribute('aria-pressed', title === card.title)
+    button.onclick = () => {
+      card.title = title
+      suggestWords()
+      for (const other of $('titles').children) other.setAttribute('aria-pressed', other === button)
+      refresh()
+    }
+    return button
+  }))
+  for (const key of ['to', 'from', 'message']) {
+    $(key).maxLength = LIMITS[key]
+    $(key).oninput = () => { card[key] = $(key).value; if (key === 'message') wroteOwn = true; refresh() }
+  }
+  $('photo').onchange = async () => {
+    const file = $('photo').files[0]
+    if (!file) return
+    try {
+      photo = await createImageBitmap(file, { imageOrientation: 'from-image' })
+      say('Photo added. It stays on your phone until you share the picture.')
+    } catch { say('That photo would not open. Try a JPG or PNG picture.') }
+    $('photo').value = ''
+    refresh()
+  }
+  $('remove-photo').onclick = () => { photo = null; say('Photo removed.'); refresh(); $('photo').focus() }
+
+  const probe = new File([''], 'card.jpg', { type: 'image/jpeg' })
+  const canShare = !!(navigator.canShare && navigator.canShare({ files: [probe] }))
+  $('share').hidden = !canShare
+  $('share').onclick = async () => {
+    const file = new File([await picture()], 'christmas-card.jpg', { type: 'image/jpeg' })
+    try { await navigator.share({ files: [file] }) } catch (error) { if (error.name !== 'AbortError') say('Sharing did not work here. Save the picture, then send it from your photos.') }
+  }
+  $('save').onclick = async () => {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(await picture()); link.download = 'christmas-card.jpg'; link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+    say('Saved. Look in your downloads or photos.')
+  }
+  pickDesign(card.design)
+}
+
+function showReceived(data) {
+  $('maker').hidden = true; $('received').hidden = false
+  document.title = data.from ? `${data.from} sent you a card` : 'You have a card'
+  $('from-who').textContent = data.from ? `${data.from} sent you a card` : 'Someone sent you a card'
+  $('for-who').textContent = data.to ? `For ${data.to}` : 'For you'
+  drawCard($('received-card'), data, null)
+  $('received-card').setAttribute('aria-label', describe(data))
+  $('envelope').onclick = () => {
+    $('envelope').classList.add('open'); $('envelope').disabled = true
+    setTimeout(() => { $('envelope').hidden = true; $('opened').hidden = false; $('opened').focus() }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650)
+  }
+}
+
+async function start() {
+  // The card is a picture, so its lettering must be loaded before the first drawing.
+  await Promise.all(['700 40px Oleo', '500 40px Bricolage', '700 40px Bricolage', '800 40px Bricolage'].map((font) => document.fonts.load(font)))
+  const received = location.hash.startsWith('#card-') && decode(location.hash.slice(6))
+  if (received) showReceived(received)
+  else startMaker()
+}
+addEventListener('hashchange', () => location.reload())
+start()

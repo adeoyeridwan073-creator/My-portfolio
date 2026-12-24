@@ -1,0 +1,265 @@
+// The cards. Each one is drawn on a 1080 x 1350 canvas, so the preview and the saved picture are the same.
+const INK = '#1a1423'
+const W = 1080
+const H = 1350
+
+function shape(c, fill, path, stroke, width) {
+  const p = new Path2D(path)
+  if (fill) { c.fillStyle = fill; c.fill(p) }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = width || 8; c.stroke(p) }
+}
+function disc(c, x, y, r, fill, stroke, width) {
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2)
+  if (fill) { c.fillStyle = fill; c.fill() }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = width || 8; c.stroke() }
+}
+function box(c, x, y, w, h, r, fill, stroke, width) {
+  c.beginPath(); c.roundRect(x, y, w, h, r)
+  if (fill) { c.fillStyle = fill; c.fill() }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = width || 8; c.stroke() }
+}
+function star(c, x, y, r, points, inner, fill, turn) {
+  c.beginPath()
+  for (let i = 0; i < points * 2; i++) {
+    const a = (Math.PI * i) / points - Math.PI / 2 + (turn || 0)
+    const d = i % 2 ? r * inner : r
+    c.lineTo(x + d * Math.cos(a), y + d * Math.sin(a))
+  }
+  c.closePath(); c.fillStyle = fill; c.fill()
+}
+// Fills a path with the visitor's photo, cropped to the middle.
+function photoIn(c, path, photo, x, y, w, h) {
+  c.save(); c.clip(path)
+  const s = Math.max(w / photo.width, h / photo.height)
+  c.drawImage(photo, x + (w - photo.width * s) / 2, y + (h - photo.height * s) / 2, photo.width * s, photo.height * s)
+  c.restore()
+}
+function photoDisc(c, photo, x, y, r, ring, width) {
+  const p = new Path2D(); p.arc(x, y, r, 0, Math.PI * 2)
+  photoIn(c, p, photo, x - r, y - r, r * 2, r * 2)
+  c.lineWidth = width || 14; c.strokeStyle = ring; c.stroke(p)
+}
+function tree(c, x, y, s, trunk) {
+  c.save(); c.translate(x, y); c.scale(s, s)
+  shape(c, trunk || '#7a4a21', 'M-12 90H12V130H-12z')
+  shape(c, '#12804f', 'M0-130 62-40H34L84 34H48L104 100H-104L-48 34H-84L-34-40H-62z', INK, 7)
+  for (const [a, b, f] of [[-20, -52, '#ff6fae'], [22, -10, '#ffcf3f'], [-34, 22, '#fff'], [44, 66, '#ff6fae'], [-6, 60, '#ffcf3f'], [-62, 78, '#fff']]) disc(c, a, b, 9, f)
+  star(c, 0, -134, 30, 5, 0.45, '#ffcf3f')
+  c.restore()
+}
+
+const DESIGNS = [
+  {
+    id: 'bridge', name: 'Lagos at night', ground: '#0d1f4d', text: '#ffffff', title: '#ffcf3f',
+    message: 'From Lagos with love. May your Christmas be bright and your road be clear.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      for (let i = 0; i < 46; i++) disc(c, (i * 277) % W, 24 + ((i * 163) % 520), 2 + (i % 3) * 1.6, '#c9d6ff')
+      if (photo) photoDisc(c, photo, 250, 260, 180, '#fff3c4', 16)
+      else { disc(c, 250, 250, 130, '#fff3c4'); disc(c, 210, 220, 20, '#f0dc9a'); disc(c, 290, 290, 28, '#f0dc9a'); disc(c, 275, 195, 12, '#f0dc9a') }
+      const X = 720; const D = 690
+      let cables = ''
+      for (let i = 0; i < 8; i++) { const y = 210 + i * 34; const dx = 560 - i * 62; cables += `M${X - 14} ${y}L${X - dx} ${D}M${X + 14} ${y}L${X + dx} ${D}` }
+      shape(c, null, cables, '#ffffff', 4)
+      const colours = ['#ff6fae', '#ffcf3f', '#4be0a0', '#8fa2ff']
+      for (let i = 0; i < 8; i += 2) for (const side of [-1, 1]) {
+        const y = 210 + i * 34; const dx = 560 - i * 62
+        for (let k = 1; k < 9; k++) disc(c, X + side * (14 + ((dx - 14) * k) / 9), y + ((D - y) * k) / 9, 9, colours[(k + i) % 4])
+      }
+      for (const s of [-1, 1]) { const v = (n) => X + s * n; shape(c, '#ffffff', `M${v(58)} 90C${v(26)} 134 ${v(16)} 170 ${v(18)} 230C${v(20)} 430 ${v(56)} 590 ${v(104)} 790L${v(50)} 790C${v(12)} 610 ${v(-1)} 450 ${v(-2)} 310L${v(-1)} 170C${v(2)} 140 ${v(10)} 116 ${v(24)} 90Z`) }
+      star(c, X, 62, 50, 5, 0.42, '#ffcf3f')
+      c.fillStyle = '#ffcf3f'; c.fillRect(0, D - 6, W, 34)
+      c.fillStyle = '#132c6b'; c.fillRect(0, 780, W, H - 780)
+      for (let i = 0; i < 12; i++) box(c, (i * 97) % W, 798 + (i % 3) * 16, 60, 6, 3, '#2c4a9c')
+    },
+  },
+  {
+    id: 'bus', name: 'Yellow bus', ground: '#8fd3ff', text: INK, title: '#d11f45',
+    message: 'Enter with joy! No change, no wahala. Next bus stop: Christmas.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      for (const [x, y, s] of [[60, 90, 1], [820, 60, 1.2]]) { c.save(); c.translate(x, y); c.scale(s, s); shape(c, '#ffffff', 'M20 80a34 34 0 0 1 10-66 52 52 0 0 1 96-10 40 40 0 0 1 44 76z'); c.restore() }
+      c.fillStyle = '#4b4356'; c.fillRect(0, 700, W, 90)
+      c.fillStyle = '#ffffff'; for (let i = 0; i < 6; i++) c.fillRect(30 + i * 190, 742, 110, 12)
+      tree(c, 540, 200, 1.15)
+      shape(c, null, 'M430 322C500 262 580 262 650 322', INK, 9)
+      box(c, 300, 640, 90, 110, 18, INK); box(c, 690, 640, 90, 110, 18, INK)
+      box(c, 262, 318, 556, 376, 54, '#ffc91f', INK, 10)
+      box(c, 214, 420, 48, 96, 14, INK); box(c, 818, 420, 48, 96, 14, INK)
+      const glass = new Path2D(); glass.roundRect(312, 356, 456, 176, 26)
+      if (photo) photoIn(c, glass, photo, 312, 356, 456, 176)
+      else {
+        c.fillStyle = '#d9f1ff'; c.fill(glass)
+        for (const [x, f, h] of [[420, '#7a4a2b', '#3d5afe'], [540, '#5c3620', '#ff6fae'], [660, '#8a5736', '#19a974']]) {
+          c.save(); c.clip(glass); shape(c, h, `M${x - 56} 540a56 60 0 0 1 112 0z`); disc(c, x, 446, 34, f)
+          shape(c, '#d11f45', `M${x - 38} 432C${x - 30} 396 ${x + 10} 380 ${x + 44} 392L${x + 38} 432z`); disc(c, x + 46, 392, 11, '#fff'); box(c, x - 42, 426, 84, 14, 7, '#fff')
+          shape(c, null, `M${x - 13} 456q13 14 26 0`, '#fff', 5); c.restore()
+        }
+      }
+      c.lineWidth = 10; c.strokeStyle = INK; c.stroke(glass)
+      c.fillStyle = INK; c.fillRect(267, 556, 546, 14); c.fillRect(267, 580, 546, 14)
+      disc(c, 336, 640, 32, '#fff', INK, 9); disc(c, 744, 640, 32, '#fff', INK, 9)
+      box(c, 434, 614, 212, 56, 10, '#fff', INK, 7)
+      c.fillStyle = INK; c.textAlign = 'center'; c.font = '800 34px Bricolage'; c.fillText('JOY-2027', 540, 655)
+      c.fillStyle = '#fff7df'; c.fillRect(0, 790, W, H - 790)
+    },
+  },
+  {
+    id: 'jollof', name: 'Christmas rice', ground: '#ffcf3f', text: INK, title: '#c21f2b',
+    message: 'May your rice be hot, your meat be plenty and your house be full of people you love.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      for (let i = 0; i < 18; i++) star(c, (i * 211 + 60) % W, 60 + ((i * 137) % 640), 16, 4, 0.35, '#fff3c4')
+      for (const x of [420, 540, 660]) shape(c, null, `M${x} 210c-44-46 44-74 0-128`, '#ffffff', 18)
+      c.fillStyle = '#19a974'; c.fillRect(0, 690, W, 110)
+      for (let i = 0; i < 28; i++) { c.fillStyle = i % 2 ? '#fff' : '#19a974'; c.fillRect(i * 40, 690, 40, 26) }
+      shape(c, '#f26a1b', 'M262 360C290 220 420 214 540 216S790 220 818 360z', INK, 10)
+      c.save(); c.clip(new Path2D('M262 360C290 220 420 214 540 216S790 220 818 360z'))
+      for (let i = 0; i < 120; i++) { c.save(); c.translate(270 + ((i * 83) % 545), 226 + ((i * 47) % 130)); c.rotate(i); box(c, -9, -3, 18, 6, 3, i % 5 ? '#ffa347' : i % 2 ? '#2e9e4f' : '#d11f45'); c.restore() }
+      c.restore()
+      for (const [x, y, r] of [[380, 270, -0.4], [690, 262, 0.5]]) { c.save(); c.translate(x, y); c.rotate(r); c.beginPath(); c.ellipse(0, 0, 54, 30, 0, 0, 7); c.fillStyle = '#ffd35a'; c.fill(); c.lineWidth = 7; c.strokeStyle = '#a65a12'; c.stroke(); c.restore() }
+      box(c, 176, 420, 90, 60, 26, null, INK, 22); box(c, 814, 420, 90, 60, 26, null, INK, 22)
+      shape(c, '#d11f45', 'M246 366H834L806 640a96 96 0 0 1-94 84H368a96 96 0 0 1-94-84z', INK, 10)
+      box(c, 226, 340, 628, 56, 26, '#ff4d6d', INK, 10)
+      if (photo) photoDisc(c, photo, 540, 556, 138, '#ffffff', 14)
+      else { star(c, 540, 562, 116, 5, 0.45, '#ffcf3f'); for (const s of [-1, 1]) { star(c, 540 + s * 180, 530, 34, 4, 0.35, '#fff'); disc(c, 540 + s * 196, 620, 14, '#fff') } }
+      c.fillStyle = '#fff7df'; c.fillRect(0, 800, W, H - 800)
+    },
+  },
+  {
+    id: 'bauble', name: 'Big bauble', ground: '#ff6fae', text: INK, title: '#ffffff',
+    message: 'Wishing you joy, rest and plenty of laughter this season.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      for (const [x, y, r, f] of [[92, 340, 62, '#ffcf3f'], [984, 300, 68, '#19a974'], [872, 690, 44, '#ffcf3f'], [212, 690, 58, '#3d5afe']]) {
+        shape(c, null, `M${x} 0V${y - r}`, INK, 6); disc(c, x, y, r, f, INK, 9); box(c, x - 16, y - r - 18, 32, 24, 5, '#fff', INK, 7); shape(c, null, `M${x - r * 0.5} ${y - r * 0.2}a${r * 0.55} ${r * 0.55} 0 0 1 ${r * 0.4} ${-r * 0.4}`, '#fff', 9)
+      }
+      for (let i = 0; i < 28; i++) { c.save(); c.translate(i * 42 - 20, 0); c.rotate(((i % 5) - 2) * 0.16); shape(c, i % 2 ? '#12804f' : '#19a974', 'M-20-10L0 118 20-10z', INK, 5); c.restore() }
+      shape(c, null, 'M540 60V176', INK, 8)
+      box(c, 492, 158, 96, 62, 12, '#ffcf3f', INK, 10)
+      const X = 540; const Y = 472; const R = 262
+      disc(c, X, Y, R, '#3d5afe')
+      c.save(); c.beginPath(); c.arc(X, Y, R, 0, 7); c.clip()
+      const zig = (y, f, w) => { let p = `M${X - 290} ${y}`; for (let i = 0; i < 15; i++) p += `l20 ${i % 2 ? 44 : -44}l20 0`; shape(c, null, p, f, w) }
+      c.fillStyle = '#ffcf3f'; c.fillRect(X - R, Y - 122, R * 2, 26); c.fillRect(X - R, Y + 100, R * 2, 26)
+      zig(Y - 158, '#fff', 14); zig(Y + 196, '#fff', 14)
+      for (let i = 0; i < 9; i++) star(c, X - 248 + i * 62, Y + 4, 26, 4, 0.38, i % 2 ? '#ff6fae' : '#fff')
+      c.restore()
+      disc(c, X, Y, R, null, INK, 11)
+      if (photo) photoDisc(c, photo, X, Y, 196, '#ffcf3f', 16)
+    },
+  },
+  {
+    id: 'adire', name: 'Adire blue', ground: '#1c2f86', text: '#ffffff', title: '#ffffff',
+    message: 'Peace in your home, love at your table and good news in the new year.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      const L = '#dfe6ff'; const S = 180
+      for (let r = 0; r < 5; r++) for (let k = 0; k < 6; k++) {
+        c.save(); c.translate(k * S + 90, r * S + 90 - 60)
+        box(c, -84, -84, 168, 168, 10, null, L, 5)
+        const kind = (r * 2 + k) % 4
+        if (kind === 0) for (const q of [62, 44, 26, 9]) disc(c, 0, 0, q, null, L, 6)
+        if (kind === 1) { star(c, 0, 0, 70, 8, 0.4, L); disc(c, 0, 0, 17, '#1c2f86') }
+        if (kind === 2) for (let i = 0; i < 25; i++) disc(c, -60 + (i % 5) * 30, -60 + Math.floor(i / 5) * 30, i % 2 ? 5 : 10, L)
+        if (kind === 3) for (let i = 0; i < 4; i++) { c.rotate(Math.PI / 2); shape(c, L, 'M0-6C-34-30-26-66 0-76 26-66 34-30 0-6z'); }
+        c.restore()
+      }
+      disc(c, 540, 400, 296, '#1c2f86'); disc(c, 540, 400, 280, null, L, 10)
+      for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2; disc(c, 540 + 256 * Math.cos(a), 400 + 256 * Math.sin(a), 8, L) }
+      if (photo) photoDisc(c, photo, 540, 400, 222, L, 12)
+      else {
+        star(c, 540, 400, 226, 8, 0.52, L); star(c, 540, 400, 168, 8, 0.5, '#1c2f86', Math.PI / 8); star(c, 540, 400, 108, 8, 0.45, '#ffcf3f'); disc(c, 540, 400, 22, '#1c2f86')
+      }
+      c.fillStyle = '#1c2f86'; c.fillRect(0, 772, W, H - 772); c.fillStyle = L; c.fillRect(0, 772, W, 10)
+    },
+  },
+  {
+    id: 'star', name: 'The first Christmas', ground: '#2a1d57', text: '#ffffff', title: '#ffe9a8',
+    message: 'Unto us a child is born. May His peace fill your home this Christmas.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      for (let i = 0; i < 54; i++) star(c, (i * 233) % W, 20 + ((i * 149) % 500), 5 + (i % 3) * 3, 4, 0.35, '#b9a9f5')
+      star(c, 540, 170, 150, 4, 0.13, '#ffe9a8'); star(c, 540, 170, 86, 4, 0.2, '#ffe9a8', Math.PI / 4); disc(c, 540, 170, 24, '#ffffff')
+      shape(c, '#ffe9a8', 'M534 180H546L556 420H524z')
+      shape(c, '#3f2f78', 'M0 600C180 480 340 520 520 590S900 520 1080 580V800H0z')
+      shape(c, '#513e93', 'M0 690C240 600 420 660 600 690S940 640 1080 690V800H0z')
+      for (const [x, y, s] of [[110, 566, 1], [196, 590, 0.8], [960, 566, 1.05]]) { c.save(); c.translate(x, y); c.scale(s, s); shape(c, null, 'M0 110C6 60-6 40 0 0', '#1c1240', 13); for (let i = 0; i < 6; i++) { c.save(); c.rotate(-1.9 + i * 0.76); shape(c, '#1c1240', 'M0 0C20-30 60-34 88-8 58-16 26-10 0 0z'); c.restore() } c.restore() }
+      shape(c, '#e9dfc9', 'M322 760V480L540 384 758 480V760z')
+      shape(c, '#8a5a2c', 'M286 500L540 380 794 500 778 540 540 428 302 540z')
+      const arch = new Path2D('M396 760V600a144 144 0 0 1 288 0V760z')
+      if (photo) { photoIn(c, arch, photo, 396, 456, 288, 304) } else {
+        c.fillStyle = '#ffcf6b'; c.fill(arch)
+        shape(c, '#3d5afe', 'M446 752C440 676 452 626 482 622 512 626 520 676 516 752z'); disc(c, 480, 602, 25, '#8a5736'); shape(c, '#3d5afe', 'M450 612C446 566 516 564 510 612 500 588 462 588 450 612z')
+        shape(c, '#7a4a21', 'M566 752C562 660 574 616 604 612 634 616 646 660 640 752z'); disc(c, 604, 590, 25, '#5c3620'); shape(c, null, 'M650 752V580', '#5c3620', 9)
+        shape(c, '#fff7df', 'M500 712H584L570 744H514z'); disc(c, 524, 704, 14, '#8a5736'); shape(c, '#ffffff', 'M534 696C560 692 578 700 582 712H530z')
+        shape(c, null, 'M506 756L578 736M578 756L506 736', '#7a4a21', 8)
+      }
+      c.lineWidth = 10; c.strokeStyle = '#8a5a2c'; c.stroke(arch)
+      c.fillStyle = '#2a1d57'; c.fillRect(0, 760, W, H - 760)
+    },
+  },
+]
+
+function wrap(c, text, width) {
+  const lines = []
+  for (const part of text.split('\n')) {
+    let line = ''
+    for (const word of part.split(/\s+/)) {
+      let next = word
+      // A very long word is cut rather than running off the card.
+      while (c.measureText(next).width > width) {
+        let n = next.length
+        while (c.measureText(next.slice(0, n)).width > width) n--
+        if (line) { lines.push(line); line = '' }
+        lines.push(next.slice(0, n)); next = next.slice(n)
+      }
+      const joined = line ? `${line} ${next}` : next
+      if (c.measureText(joined).width > width) { lines.push(line); line = next } else line = joined
+    }
+    lines.push(line)
+  }
+  return lines
+}
+function fitSize(c, text, font, size, width) {
+  c.font = font.replace('$', size)
+  while (size > 26 && c.measureText(text).width > width) { size -= 2; c.font = font.replace('$', size) }
+  return size
+}
+
+function drawCard(canvas, card, photo) {
+  const c = canvas.getContext('2d')
+  const design = DESIGNS.find((item) => item.id === card.design) || DESIGNS[0]
+  c.clearRect(0, 0, W, H)
+  c.lineJoin = 'round'; c.lineCap = 'round'
+  design.draw(c, photo)
+
+  const top = 822; const bottom = 1262; const width = 920
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'
+  const titleFont = '700 $px Oleo'; const nameFont = '700 $px Bricolage'
+  const title = fitSize(c, card.title, titleFont, 118, width)
+  const to = card.to ? `Dear ${card.to},` : ''
+  const from = card.from ? `Love, ${card.from}` : ''
+  const toSize = to ? fitSize(c, to, nameFont, 46, width) : 0
+  const fromSize = from ? fitSize(c, from, nameFont, 46, width) : 0
+  let size = 46; let lines; let height
+  do {
+    c.font = `500 ${size}px Bricolage`
+    lines = card.message.trim() ? wrap(c, card.message.trim(), width) : []
+    height = title * 0.95 + (to ? 24 + toSize : 0) + (lines.length ? 18 + lines.length * size * 1.28 : 0) + (from ? 24 + fromSize : 0)
+    size -= 2
+  } while (height > bottom - top && size > 22)
+  size += 2
+
+  let y = top + Math.max(0, (bottom - top - height) / 2) + title * 0.78
+  c.font = titleFont.replace('$', title); c.fillStyle = design.title
+  if (design.id === 'bauble') { c.lineWidth = 16; c.strokeStyle = INK; c.strokeText(card.title, W / 2, y) }
+  c.fillText(card.title, W / 2, y)
+  y += title * 0.17
+  c.fillStyle = design.text
+  if (to) { y += 24 + toSize * 0.8; c.font = nameFont.replace('$', toSize); c.fillText(to, W / 2, y); y += toSize * 0.2 }
+  if (lines.length) { y += 18; c.font = `500 ${size}px Bricolage`; for (const line of lines) { y += size * 1.28; c.fillText(line, W / 2, y - size * 0.28) } }
+  if (from) { y += 24 + fromSize * 0.8; c.font = nameFont.replace('$', fromSize); c.fillText(from, W / 2, y) }
+
+  c.font = '700 28px Bricolage'; c.fillText('Made by Kwickbox', W / 2, 1318)
+}
