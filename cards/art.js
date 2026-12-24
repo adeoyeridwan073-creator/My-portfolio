@@ -50,6 +50,56 @@ function tree(c, x, y, s, trunk) {
 
 const DESIGNS = [
   {
+    id: 'eko', name: 'Eko Hotel roundabout', ground: '#1a1147', text: '#ffffff', title: '#ffcf3f',
+    message: 'The lights are on in VI and I am thinking of you. Have a bright Christmas.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      for (let i = 0; i < 40; i++) disc(c, (i * 271) % W, 20 + ((i * 131) % 330), 2 + (i % 3) * 1.5, '#b9a9f5')
+      const bulbs = ['#ffcf3f', '#ff6fae', '#4be0a0', '#ffffff', '#8fa2ff']
+      // The tower with round balconies, and the curved glass one beside it.
+      for (let i = 0; i < 12; i++) { box(c, 34, 236 + i * 38, 170, 22, 11, '#cfc6f2'); c.fillStyle = '#5b4ca0'; c.fillRect(50, 258 + i * 38, 138, 16); for (let k = 0; k < 4; k++) if ((i + k) % 3) { c.fillStyle = '#ffe08a'; c.fillRect(58 + k * 34, 260 + i * 38, 18, 12) } }
+      shape(c, '#3f7fd6', 'M176 214Q290 150 372 226V700H176z')
+      c.save(); c.clip(new Path2D('M176 214Q290 150 372 226V700H176z'))
+      for (let r = 0; r < 14; r++) for (let k = 0; k < 6; k++) { c.fillStyle = (r * 5 + k * 3) % 7 < 2 ? '#ffe08a' : '#6fa8ee'; c.fillRect(184 + k * 33, 226 + r * 36, 25, 27) }
+      c.restore(); shape(c, null, 'M272 186V118', '#cfc6f2', 6); disc(c, 272, 114, 9, '#ff6fae')
+      // The big tree, wrapped in lights.
+      const limbs = ['M930 700V420', 'M930 520L800 380L770 270', 'M930 470L1010 340L1000 220', 'M930 430L900 290L930 180', 'M930 560L1050 460L1072 360', 'M850 434L826 300L850 210', 'M985 380L1050 290', 'M800 380L730 340']
+      for (const limb of limbs) shape(c, null, limb, '#4d3a86', 20)
+      for (const [n, limb] of limbs.entries()) { c.save(); c.setLineDash([1, 25]); c.lineDashOffset = n * 7; shape(c, null, limb, bulbs[n % 5], 15); c.restore() }
+      // The road goes round the island.
+      c.fillStyle = '#0f0a2e'; c.fillRect(0, 660, W, 140)
+      c.beginPath(); c.ellipse(560, 704, 430, 74, 0, 0, 7); c.fillStyle = '#ffffff'; c.fill()
+      c.beginPath(); c.ellipse(560, 698, 418, 66, 0, 0, 7); c.fillStyle = '#19a974'; c.fill()
+      // The ring of lights, with a tree or the visitor's photo inside.
+      const X = 596; const Y = 420; const R = 200
+      box(c, X - 70, 610, 140, 76, 12, '#2e2170', '#ffcf3f', 8)
+      if (photo) photoDisc(c, photo, X, Y, R - 24, '#2e2170', 6)
+      else {
+        disc(c, X, Y, R - 20, '#2e2170')
+        for (let r = 0; r < 9; r++) { const w = 12 + r * 14; shape(c, null, `M${X - w} ${Y - 88 + r * 25}Q${X} ${Y - 70 + r * 26} ${X + w} ${Y - 88 + r * 25}`, r % 2 ? '#4be0a0' : '#19a974', 15) }
+        for (let r = 1; r < 9; r++) for (let k = 0; k <= r; k++) disc(c, X - (12 + r * 14) * 0.86 + (k * (12 + r * 14) * 1.72) / r, Y - 82 + r * 25.5, 6, bulbs[(r + k * 2) % 5])
+        box(c, X - 13, Y + 124, 26, 36, 4, '#ffcf3f'); star(c, X, Y - 122, 40, 5, 0.43, '#ffcf3f')
+      }
+      for (let i = 0; i < 44; i++) { const a = (i / 44) * Math.PI * 2; disc(c, X + R * Math.cos(a), Y + R * Math.sin(a), 11, i % 2 ? '#ffcf3f' : '#ffffff') }
+      // A reindeer made of light tubes.
+      for (const [x, s] of [[850, -1]]) {
+        c.save(); c.translate(x, 696); c.scale(s, 1)
+        shape(c, null, 'M-52 0V-58Q-52-84-24-84H22L46-124H82L70-98H56L42-52V0M-30 0V-46H22V0M50-124C44-150 30-154 24-176M40-146L18-150M60-126C66-150 82-154 86-176M70-146L92-152', '#ffffff', 8)
+        disc(c, 84, -112, 9, '#ff4d6d'); c.restore()
+      }
+      // The road sign.
+      c.fillStyle = '#cfc6f2'; c.fillRect(76, 640, 12, 128); c.fillRect(296, 640, 12, 128)
+      box(c, 32, 560, 320, 112, 12, '#00703f', '#ffffff', 7)
+      c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = '800 42px Bricolage'; c.fillText('Eko Hotel', 192, 609); c.fillText('Roundabout', 192, 652)
+      for (const [x, y, s, f] of [[470, 740, 1, '#ffc91f'], [700, 748, 1, '#ff6fae'], [930, 736, 1, '#8fd3ff']]) {
+        c.save(); c.translate(x, y); c.scale(s, s)
+        if (f === '#ffc91f') { box(c, -84, -56, 168, 72, 14, f, INK, 6); for (let i = 0; i < 4; i++) box(c, -72 + i * 38, -44, 28, 24, 4, '#d9f1ff'); c.fillStyle = INK; c.fillRect(-81, -12, 162, 6) } else shape(c, f, 'M-70 16V-12L-44-18-22-46H26L48-18 70-10V16z', INK, 6)
+        disc(c, -42, 18, 15, INK); disc(c, 42, 18, 15, INK); disc(c, -42, 18, 6, '#fff'); disc(c, 42, 18, 6, '#fff'); c.restore()
+      }
+      c.fillStyle = this.ground; c.fillRect(0, 790, W, H - 790)
+    },
+  },
+  {
     id: 'bridge', name: 'Lagos at night', ground: '#0d1f4d', text: '#ffffff', title: '#ffcf3f',
     message: 'From Lagos with love. May your Christmas be bright and your road be clear.',
     draw(c, photo) {

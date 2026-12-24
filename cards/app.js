@@ -8,7 +8,7 @@ const WORDS = {
 const LIMITS = { to: 24, from: 24, message: 180 }
 const $ = (id) => document.getElementById(id)
 
-const card = { design: 'bridge', title: TITLES[0], to: '', from: '', message: DESIGNS[0].message }
+const card = { design: 'eko', title: TITLES[0], to: '', from: '', message: DESIGNS[0].message }
 let photo = null
 let wroteOwn = false
 
