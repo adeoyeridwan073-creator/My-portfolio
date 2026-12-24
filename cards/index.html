@@ -37,6 +37,7 @@ h1{font-size:clamp(2.25rem,6vw,3.75rem);line-height:1;font-weight:800;letter-spa
 .lead{font-size:1.1875rem;color:var(--muted);margin:0 0 28px;max-width:36rem}
 #maker .work{display:grid;gap:32px}
 canvas{display:block;width:100%;height:auto}
+.stage{max-width:480px}
 .stage canvas,.opened canvas{border:var(--line);border-radius:22px}
 fieldset{border:0;padding:0;margin:0 0 28px}
 legend,label{font-weight:700;font-size:1.1875rem;padding:0;margin-bottom:10px;display:block}
@@ -79,8 +80,8 @@ textarea{min-height:124px;resize:vertical;display:block}
 .about h2{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .about p{margin:0;max-width:34rem}
 footer{padding-block:24px;font-size:1rem}
-@media(min-width:880px){
-#maker .work{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:start}
+@media(min-width:680px){
+#maker .work{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,56px);align-items:start}
 .stage{position:sticky;top:20px}
 .stage canvas{max-height:calc(100vh - 40px);width:auto;max-width:100%}
 .actions{grid-template-columns:1fr 1fr}.actions .main,.actions #photo-note{grid-column:1/-1}
