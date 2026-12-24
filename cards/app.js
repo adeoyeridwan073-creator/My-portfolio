@@ -115,7 +115,7 @@ function startMaker() {
 }
 
 function showReceived(data) {
-  $('maker').hidden = true; $('received').hidden = false
+  $('maker').hidden = true; $('intro').hidden = true; $('received').hidden = false; $('from-who').hidden = false
   document.title = data.from ? `${data.from} sent you a card` : 'You have a card'
   $('from-who').textContent = data.from ? `${data.from} sent you a card` : 'Someone sent you a card'
   $('for-who').textContent = data.to ? `For ${data.to}` : 'For you'
@@ -130,6 +130,7 @@ function showReceived(data) {
 async function start() {
   // The card is a picture, so its lettering must be loaded before the first drawing.
   await Promise.all(['700 40px Oleo', '500 40px Bricolage', '700 40px Bricolage', '800 40px Bricolage'].map((font) => document.fonts.load(font)))
+  const sky = $('flyer').getContext('2d'); sky.lineJoin = 'round'; sky.lineCap = 'round'; flyer(sky, 40, 40, 1.13)
   const received = location.hash.startsWith('#card-') && decode(location.hash.slice(6))
   if (received) showReceived(received)
   else startMaker()

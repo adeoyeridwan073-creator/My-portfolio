@@ -48,37 +48,73 @@ function tree(c, x, y, s, trunk) {
   c.restore()
 }
 
+// A long-horned cow in mid-air, facing right. About 230 wide.
+function cow(c, x, y, s, patch) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.rotate(-0.1)
+  shape(c, null, 'M-86-18C-120-30-124-64-148-60', INK, 15); shape(c, null, 'M-86-18C-120-30-124-64-148-60', '#fff', 7); disc(c, -150, -60, 9, '#8a5a2c', INK, 5)
+  for (const leg of ['M-62 22L-104 58L-128 50', 'M-40 30L-74 74L-100 72', 'M48 28L86 58L112 44', 'M66 18L108 38L130 20']) { shape(c, null, leg, INK, 26); shape(c, null, leg, '#fff', 15) }
+  for (const [a, b] of [[-128, 50], [-100, 72], [112, 44], [130, 20]]) disc(c, a, b, 10, INK)
+  shape(c, '#ffffff', 'M-92 0C-94-40-50-46-10-44 10-66 44-68 56-42 84-36 92-6 78 18 60 42-60 44-82 26-90 18-92 10-92 0z', INK, 7)
+  c.save(); c.clip(new Path2D('M-92 0C-94-40-50-46-10-44 10-66 44-68 56-42 84-36 92-6 78 18 60 42-60 44-82 26-90 18-92 10-92 0z'))
+  disc(c, -56, -22, 30, patch); disc(c, -8, 26, 24, patch); disc(c, 40, -50, 26, patch); c.restore()
+  shape(c, null, 'M112-74C96-120 104-150 126-168M132-76C150-112 172-124 196-124', INK, 17); shape(c, null, 'M112-74C96-120 104-150 126-168M132-76C150-112 172-124 196-124', '#ffe9b8', 8)
+  shape(c, '#ffffff', 'M58-34C70-70 92-88 122-86 150-84 160-66 184-50 196-40 190-20 172-20 140-18 112-20 96 2 84 14 62-6 58-34z', INK, 7)
+  shape(c, patch, 'M94-72L62-86 72-58z', INK, 6); disc(c, 128, -62, 7, INK); shape(c, '#ffb7cf', 'M164-56C196-48 196-22 170-22 158-22 154-48 164-56z', INK, 6); disc(c, 176, -40, 4, INK)
+  shape(c, null, 'M66-20C76-4 88 2 98 0', '#d11f45', 12); disc(c, 84, 10, 12, '#ffcf3f', INK, 5)
+  c.restore()
+}
+// Two flying cows pulling a yellow car full of gifts. Drawn in a 900 x 340 space.
+function flyer(c, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s, s)
+  const trail = ['#ffcf3f', '#ffffff', '#ff6fae', '#4be0a0']
+  for (let i = 0; i < 22; i++) star(c, 96 - i * 17, 262 + Math.sin(i * 0.8) * 16 + i * 3 + (i % 3) * 16, 13 - i * 0.4, 4, 0.35, trail[i % 4])
+  shape(c, null, 'M330 214C400 238 440 220 486 196M330 206C450 170 600 236 716 132', '#ffcf3f', 7)
+  for (const [a, b, w, h, f, r] of [[150, 84, 62, 66, '#ff6fae', '#fff'], [214, 62, 70, 88, '#19a974', '#ffcf3f'], [120, 116, 46, 40, '#3d5afe', '#fff']]) { box(c, a, b, w, h, 6, f, INK, 6); c.fillStyle = r; c.fillRect(a + w / 2 - 6, b + 3, 12, h - 6); shape(c, null, `M${a + w / 2} ${b}c-26-26-34 4 0 0c26-26 34 4 0 0`, r, 7) }
+  shape(c, '#ffc91f', 'M84 236V190Q86 172 108 168L140 162 172 116Q178 108 190 108H262Q274 108 282 118L314 164 340 174Q352 180 352 194V236Q352 246 342 246H94Q84 246 84 236z', INK, 8)
+  shape(c, '#d9f1ff', 'M164 162L188 126H222V162zM234 126H262L288 162H234z', INK, 6)
+  c.fillStyle = INK; c.fillRect(88, 194, 260, 9)
+  disc(c, 262, 146, 13, '#7a4a2b'); shape(c, '#d11f45', 'M248 140Q256 122 274 130L278 140z')
+  for (const w of [142, 294]) { disc(c, w, 244, 32, INK); disc(c, w, 244, 13, '#fff') }
+  disc(c, 346, 208, 11, '#fff', INK, 6)
+  cow(c, 560, 200, 0.82, '#8a5a2c'); cow(c, 764, 142, 0.82, '#3a3247')
+  c.restore()
+}
+
 const DESIGNS = [
   {
-    id: 'eko', name: 'Eko Hotel roundabout', ground: '#1a1147', text: '#ffffff', title: '#ffcf3f',
+    id: 'eko', name: 'Eko Hotel roundabout', ground: '#221464', text: '#ffffff', title: '#ffcf3f',
     message: 'The lights are on in VI and I am thinking of you. Have a bright Christmas.',
     draw(c, photo) {
       c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
       for (let i = 0; i < 40; i++) disc(c, (i * 271) % W, 20 + ((i * 131) % 330), 2 + (i % 3) * 1.5, '#b9a9f5')
       const bulbs = ['#ffcf3f', '#ff6fae', '#4be0a0', '#ffffff', '#8fa2ff']
+      disc(c, 596, 470, 380, '#2b1a78'); disc(c, 596, 470, 290, '#35218c')
+      flyer(c, 214, 14, 0.84)
       // The tower with round balconies, and the curved glass one beside it.
-      for (let i = 0; i < 12; i++) { box(c, 34, 236 + i * 38, 170, 22, 11, '#cfc6f2'); c.fillStyle = '#5b4ca0'; c.fillRect(50, 258 + i * 38, 138, 16); for (let k = 0; k < 4; k++) if ((i + k) % 3) { c.fillStyle = '#ffe08a'; c.fillRect(58 + k * 34, 260 + i * 38, 18, 12) } }
-      shape(c, '#3f7fd6', 'M176 214Q290 150 372 226V700H176z')
-      c.save(); c.clip(new Path2D('M176 214Q290 150 372 226V700H176z'))
-      for (let r = 0; r < 14; r++) for (let k = 0; k < 6; k++) { c.fillStyle = (r * 5 + k * 3) % 7 < 2 ? '#ffe08a' : '#6fa8ee'; c.fillRect(184 + k * 33, 226 + r * 36, 25, 27) }
-      c.restore(); shape(c, null, 'M272 186V118', '#cfc6f2', 6); disc(c, 272, 114, 9, '#ff6fae')
+      for (let i = 0; i < 9; i++) { box(c, 34, 336 + i * 38, 170, 22, 11, '#cfc6f2'); c.fillStyle = '#5b4ca0'; c.fillRect(50, 358 + i * 38, 138, 16); for (let k = 0; k < 4; k++) if ((i + k) % 3) { c.fillStyle = '#ffe08a'; c.fillRect(58 + k * 34, 360 + i * 38, 18, 12) } }
+      shape(c, '#3f7fd6', 'M176 314Q290 250 372 326V700H176z')
+      c.save(); c.clip(new Path2D('M176 314Q290 250 372 326V700H176z'))
+      for (let r = 0; r < 11; r++) for (let k = 0; k < 6; k++) { c.fillStyle = (r * 5 + k * 3) % 7 < 2 ? '#ffe08a' : '#6fa8ee'; c.fillRect(184 + k * 33, 326 + r * 36, 25, 27) }
+      c.restore(); shape(c, null, 'M272 286V228', '#cfc6f2', 6); disc(c, 272, 224, 9, '#ff6fae')
       // The big tree, wrapped in lights.
       const limbs = ['M930 700V420', 'M930 520L800 380L770 270', 'M930 470L1010 340L1000 220', 'M930 430L900 290L930 180', 'M930 560L1050 460L1072 360', 'M850 434L826 300L850 210', 'M985 380L1050 290', 'M800 380L730 340']
+      c.save(); c.translate(930, 700); c.scale(0.92, 0.74); c.translate(-930, -700)
       for (const limb of limbs) shape(c, null, limb, '#4d3a86', 20)
       for (const [n, limb] of limbs.entries()) { c.save(); c.setLineDash([1, 25]); c.lineDashOffset = n * 7; shape(c, null, limb, bulbs[n % 5], 15); c.restore() }
+      c.restore()
       // The road goes round the island.
       c.fillStyle = '#0f0a2e'; c.fillRect(0, 660, W, 140)
       c.beginPath(); c.ellipse(560, 704, 430, 74, 0, 0, 7); c.fillStyle = '#ffffff'; c.fill()
       c.beginPath(); c.ellipse(560, 698, 418, 66, 0, 0, 7); c.fillStyle = '#19a974'; c.fill()
       // The ring of lights, with a tree or the visitor's photo inside.
-      const X = 596; const Y = 420; const R = 200
+      const X = 596; const Y = 462; const R = 178
       box(c, X - 70, 610, 140, 76, 12, '#2e2170', '#ffcf3f', 8)
       if (photo) photoDisc(c, photo, X, Y, R - 24, '#2e2170', 6)
       else {
-        disc(c, X, Y, R - 20, '#2e2170')
+        disc(c, X, Y, R - 18, '#35248a'); c.save(); c.translate(X, Y); c.scale(0.86, 0.86); c.translate(-X, -Y)
         for (let r = 0; r < 9; r++) { const w = 12 + r * 14; shape(c, null, `M${X - w} ${Y - 88 + r * 25}Q${X} ${Y - 70 + r * 26} ${X + w} ${Y - 88 + r * 25}`, r % 2 ? '#4be0a0' : '#19a974', 15) }
         for (let r = 1; r < 9; r++) for (let k = 0; k <= r; k++) disc(c, X - (12 + r * 14) * 0.86 + (k * (12 + r * 14) * 1.72) / r, Y - 82 + r * 25.5, 6, bulbs[(r + k * 2) % 5])
-        box(c, X - 13, Y + 124, 26, 36, 4, '#ffcf3f'); star(c, X, Y - 122, 40, 5, 0.43, '#ffcf3f')
+        box(c, X - 13, Y + 124, 26, 36, 4, '#ffcf3f'); star(c, X, Y - 122, 40, 5, 0.43, '#ffcf3f'); c.restore()
       }
       for (let i = 0; i < 44; i++) { const a = (i / 44) * Math.PI * 2; disc(c, X + R * Math.cos(a), Y + R * Math.sin(a), 11, i % 2 ? '#ffcf3f' : '#ffffff') }
       // A reindeer made of light tubes.
@@ -97,6 +133,8 @@ const DESIGNS = [
         disc(c, -42, 18, 15, INK); disc(c, 42, 18, 15, INK); disc(c, -42, 18, 6, '#fff'); disc(c, 42, 18, 6, '#fff'); c.restore()
       }
       c.fillStyle = this.ground; c.fillRect(0, 790, W, H - 790)
+      // Lights strung along the bottom of the card.
+      for (let n = 0; n < 6; n++) { shape(c, null, `M${n * 180} 1236q90 56 180 0`, '#4d3aa8', 5); for (let k = 0; k < 5; k++) { const t = (k + 0.5) / 5; disc(c, n * 180 + t * 180, 1236 + 112 * t * (1 - t) + 12, 11, bulbs[(n + k) % 5]) } }
     },
   },
   {
@@ -284,7 +322,7 @@ function drawCard(canvas, card, photo) {
   c.lineJoin = 'round'; c.lineCap = 'round'
   design.draw(c, photo)
 
-  const top = 822; const bottom = 1262; const width = 920
+  const top = 822; const bottom = design.id === 'eko' ? 1222 : 1262; const width = 920
   c.textAlign = 'center'; c.textBaseline = 'alphabetic'
   const titleFont = '700 $px Oleo'; const nameFont = '700 $px Bricolage'
   const title = fitSize(c, card.title, titleFont, 118, width)
