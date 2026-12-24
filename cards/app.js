@@ -5,6 +5,9 @@ const WORDS = {
   [TITLES[1]]: 'May 2027 bring you peace, good health and plenty of good news.',
   [TITLES[2]]: 'Wishing you rest, joy and time with the people you love.',
 }
+// How each greeting is written in a link, and in the WhatsApp message that carries it.
+const MARKS = ['', 'new-year:', 'season:']
+const HELLOS = ['Merry Christmas', 'Happy New Year', 'Season’s greetings']
 const LIMITS = { to: 24, from: 24, message: 180 }
 const $ = (id) => document.getElementById(id)
 
@@ -12,11 +15,36 @@ const card = { design: 'eko', title: TITLES[0], to: '', from: '', message: DESIG
 let photo = null
 let wroteOwn = false
 
-// The card travels inside the link itself, after the #. Nothing is stored anywhere.
-function encode(data) {
-  const bytes = new TextEncoder().encode(JSON.stringify([data.design, TITLES.indexOf(data.title), data.to, data.message, data.from]))
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+const usualWords = (design, title) => WORDS[title] || DESIGNS.find((item) => item.id === design).message
+
+// The card travels inside the link itself, in words people can read: cards/eko/#Tolu/Ade
+// The message is only added when it is not the usual one for that card. Nothing is stored anywhere.
+function linkFor(data) {
+  const words = data.message.trim()
+  const parts = [data.to, data.from, words === usualWords(data.design, data.title) ? null : words].map((part) => {
+    if (part === null) return ''
+    const text = part.trim()
+    // Everything but letters, numbers and dashes is encoded, so WhatsApp keeps the whole link.
+    return !text ? '-' : text === '-' ? '%2D' : encodeURIComponent(text).replace(/[!'()*._~]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`).replace(/%20/g, '+')
+  })
+  if (!parts[2]) { parts.pop(); if (parts[1] === '-') { parts.pop(); if (parts[0] === '-') parts.pop() } }
+  const tail = MARKS[TITLES.indexOf(data.title)] + parts.join('/')
+  return `${HOME}${data.design}/#${tail || 'card'}`
 }
+function readLink(text) {
+  try {
+    const cut = text.indexOf('/')
+    const design = text.slice(0, cut); let rest = text.slice(cut + 1)
+    if (cut < 0 || !DESIGNS.some((item) => item.id === design)) return null
+    const mark = MARKS.findIndex((item) => item && rest.startsWith(item))
+    if (mark > 0) rest = rest.slice(MARKS[mark].length)
+    if (rest === 'card') rest = ''
+    const title = TITLES[Math.max(mark, 0)]
+    const [to, from, message] = rest.split('/').map((part) => part === '-' ? '' : decodeURIComponent(part.replace(/\+/g, ' ')))
+    return { design, title, to: (to || '').slice(0, LIMITS.to), from: (from || '').slice(0, LIMITS.from), message: message === undefined ? usualWords(design, title) : message.slice(0, LIMITS.message) }
+  } catch { return null }
+}
+// Reads the older kind of link, so cards already sent still open.
 function decode(text) {
   try {
     const bytes = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0))
@@ -45,8 +73,8 @@ let began = 0
 function refresh() {
   show($('card'), card, photo)
   $('card').setAttribute('aria-label', describe(card))
-  const link = `${HOME}open/#card-${encode(card)}`
-  $('send').href = `https://wa.me/?text=${encodeURIComponent(`${card.to ? `${card.to}, I` : 'I'} made you a card. Open it here: ${link}`)}`
+  const hello = `${HELLOS[TITLES.indexOf(card.title)]}${card.to.trim() ? `, ${card.to.trim()}` : ''}!`
+  $('send').href = `https://wa.me/?text=${encodeURIComponent(`${hello} I made you a card. Tap to open it:\n${linkFor(card)}`)}`
   $('left').textContent = `${LIMITS.message - card.message.length} letters left`
   $('photo-note').hidden = !photo
   $('remove-photo').hidden = !photo
@@ -65,7 +93,7 @@ function say(text) { $('status').textContent = text }
 
 function suggestWords() {
   if (wroteOwn) return
-  card.message = WORDS[card.title] || DESIGNS.find((item) => item.id === card.design).message
+  card.message = usualWords(card.design, card.title)
   $('message').value = card.message
 }
 
@@ -158,7 +186,7 @@ async function start() {
   // The card is a picture, so its lettering must be loaded before the first drawing.
   await Promise.all(['700 40px Oleo', '500 40px Bricolage', '700 40px Bricolage', '800 40px Bricolage'].map((font) => document.fonts.load(font)))
   const sky = $('flyer').getContext('2d'); sky.lineJoin = 'round'; sky.lineCap = 'round'; flyer(sky, 40, 40, 1.13)
-  const received = location.hash.startsWith('#card-') && decode(location.hash.slice(6))
+  const received = location.hash.startsWith('#card-') ? decode(location.hash.slice(6)) : readLink(location.hash.slice(1))
   if (received) showReceived(received)
   else startMaker()
 }
