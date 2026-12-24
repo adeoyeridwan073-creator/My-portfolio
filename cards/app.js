@@ -4,9 +4,10 @@ const HOME = 'https://adeoyeridwan073-creator.github.io/My-portfolio/cards/'
 const COUNTER = 'kwickbox'
 function count(name, visit) {
   if (!COUNTER) return
-  const dot = new Image(); dot.referrerPolicy = 'no-referrer'
-  dot.src = `https://${COUNTER}.goatcounter.com/count?${new URLSearchParams({ p: name, t: name, e: visit ? '0' : '1', rnd: Math.random().toString(36).slice(2) })}`
+  // keepalive lets the count finish even when the tap opens another page.
+  fetch(`https://${COUNTER}.goatcounter.com/count?${new URLSearchParams({ p: name, t: name, e: visit ? '0' : '1', rnd: Math.random().toString(36).slice(2) })}`, { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(() => {})
 }
+for (const link of document.querySelectorAll('a[href*="/My-portfolio/"]')) link.addEventListener('click', () => count('went-to-portfolio'))
 const TITLES = ['Merry Christmas', 'Happy New Year 2027', 'Season’s greetings']
 // What the card says until the visitor writes their own words. Christmas cards each have their own.
 const WORDS = {
