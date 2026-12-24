@@ -60,7 +60,8 @@ function pickDesign(id) {
 }
 
 function startMaker() {
-  $('designs').append(...DESIGNS.map((design) => {
+  // Retired cards stay out of the list, but cards already sent with them still open.
+  $('designs').append(...DESIGNS.filter((design) => !design.retired).map((design) => {
     const button = document.createElement('button')
     button.type = 'button'; button.dataset.design = design.id
     const small = document.createElement('canvas'); small.width = 216; small.height = 270

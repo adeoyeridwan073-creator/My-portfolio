@@ -83,7 +83,7 @@ function flyer(c, x, y, s) {
 const DESIGNS = [
   {
     id: 'eko', name: 'Eko Hotel roundabout', ground: '#221464', text: '#ffffff', title: '#ffcf3f',
-    message: 'The lights are on in VI and I am thinking of you. Have a bright Christmas.',
+    message: 'The lights are on in VI. Enjoy the holidays, and here is to a big 2027!',
     draw(c, photo) {
       c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
       for (let i = 0; i < 40; i++) disc(c, (i * 271) % W, 20 + ((i * 131) % 330), 2 + (i % 3) * 1.5, '#b9a9f5')
@@ -238,7 +238,61 @@ const DESIGNS = [
     },
   },
   {
-    id: 'adire', name: 'Adire blue', ground: '#1c2f86', text: '#ffffff', title: '#ffffff',
+    id: 'train', name: 'Blue Line at Marina', ground: '#ff9a6b', text: '#ffffff', title: '#ffcf3f',
+    message: 'Next stop: Christmas! No go-slow, only joy, all the way from Marina to you.',
+    draw(c, photo) {
+      c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
+      disc(c, 760, 230, 250, '#ffb07d'); disc(c, 760, 230, 200, '#ffc890')
+      if (photo) photoDisc(c, photo, 760, 210, 158, '#fff3c4', 14)
+      else disc(c, 760, 230, 140, '#ffe9a8')
+      for (const [x, y, s2] of [[90, 70, 1], [420, 130, 0.7], [930, 40, 0.8]]) { c.save(); c.translate(x, y); c.scale(s2, s2); shape(c, '#ffe3cf', 'M20 80a34 34 0 0 1 10-66 52 52 0 0 1 96-10 40 40 0 0 1 44 76z'); c.restore() }
+      // The Marina skyline.
+      for (const [x, w, top] of [[0, 90, 330], [84, 74, 250], [168, 110, 300], [270, 64, 180], [342, 96, 270], [430, 80, 320], [520, 70, 240], [596, 96, 330], [880, 84, 290], [958, 122, 340]]) {
+        c.fillStyle = (x / 2) % 4 < 2 ? '#7b3a78' : '#94477f'; c.fillRect(x, top, w, 460 - top + 140)
+        for (let r = 0; r < Math.floor((520 - top) / 30); r++) for (let k = 0; k < Math.floor((w - 14) / 22); k++) if ((r * 3 + k * 5 + x) % 4) { c.fillStyle = '#ffd98a'; c.fillRect(x + 11 + k * 22, top + 14 + r * 30, 11, 15) }
+      }
+      shape(c, null, 'M302 180V96M302 130H284M302 130H320', '#7b3a78', 8); disc(c, 302, 92, 9, '#ff4d6d')
+      // The lagoon, then the bridge the train runs on.
+      c.fillStyle = '#0f6f8f'; c.fillRect(0, 640, W, 160)
+      for (let i = 0; i < 16; i++) box(c, (i * 173) % W, 668 + (i % 4) * 30, 74, 7, 4, '#3fa3c0')
+      for (const x of [120, 420, 720, 1020]) { shape(c, '#c9bfd4', `M${x - 70} 606H${x + 70}L${x + 28} 650V792H${x - 28}V650z`, INK, 8) }
+      box(c, -20, 562, W + 40, 50, 4, '#e6dff0', INK, 8)
+      // Train: light blue, white rounded front, red, yellow and green stripes.
+      const body = 'M-20 352H800C880 352 926 400 944 470 952 504 950 536 930 546H-20z'
+      shape(c, '#3d9be9', body, INK, 10)
+      c.save(); c.clip(new Path2D(body))
+      c.fillStyle = '#2b7cc7'; c.fillRect(-20, 512, 1000, 40)
+      for (const [k, f] of ['#e23b4e', '#ffcf3f', '#2fae5f'].entries()) shape(c, null, `M${690 + k * 17} 340C${742 + k * 17} 410 ${724 + k * 17} 490 ${660 + k * 17} 560`, f, 17)
+      shape(c, '#ffffff', 'M792 340C850 400 858 480 826 560H980V340z')
+      shape(c, '#16233f', 'M846 366C884 384 914 420 928 474L872 482C868 440 860 404 836 366z')
+      c.restore()
+      shape(c, null, 'M430 356V544', INK, 8); shape(c, null, body, INK, 10)
+      const people = [['#7a4a2b', '#ff6fae'], ['#5c3620', '#ffcf3f'], ['#8a5736', '#19a974']]
+      for (const [n, x] of [16, 128, 312, 456, 568].entries()) {
+        const pane = new Path2D(); pane.roundRect(x, 390, 92, 84, 12); c.fillStyle = '#d9f1ff'; c.fill(pane)
+        const [skin, shirt] = people[n % 3]
+        c.save(); c.clip(pane); shape(c, shirt, `M${x + 14} 482a32 32 0 0 1 64 0z`); disc(c, x + 46, 434, 20, skin)
+        if (n % 2) shape(c, null, `M${x + 38} 440q8 9 16 0`, '#fff', 4)
+        else { shape(c, '#d11f45', `M${x + 24} 428C${x + 28} 406 ${x + 54} 398 ${x + 74} 406L${x + 69} 428z`); disc(c, x + 75, 406, 6, '#fff'); box(c, x + 22, 424, 49, 9, 4, '#fff'); shape(c, null, `M${x + 38} 440q8 9 16 0`, '#fff', 4) }
+        c.restore(); c.lineWidth = 7; c.strokeStyle = INK; c.stroke(pane)
+      }
+      box(c, 228, 386, 66, 156, 8, '#2b7cc7', INK, 6); shape(c, null, 'M261 386V542', INK, 5); box(c, 668, 386, 4, 4, 1, '#3d9be9')
+      disc(c, 900, 512, 13, '#ffe9a8', INK, 6)
+      // Christmas on the front: a wreath and a Santa hat.
+      disc(c, 850, 512, 26, null, '#19a974', 15); for (let i = 0; i < 6; i++) disc(c, 850 + 26 * Math.cos(i * 1.05), 512 + 26 * Math.sin(i * 1.05), 5, '#d11f45')
+      shape(c, '#d11f45', 'M770 344C776 276 836 254 902 288 868 288 864 312 872 344z', INK, 8); box(c, 756, 330, 128, 28, 14, '#fff', INK, 7); disc(c, 906, 292, 17, '#fff', INK, 7)
+      // Lights strung under the rails.
+      const bulbs = ['#ffcf3f', '#ff6fae', '#4be0a0', '#ffffff', '#8fa2ff']
+      for (let n = 0; n < 9; n++) { shape(c, null, `M${n * 120} 588q60 44 120 0`, INK, 4); for (let k = 0; k < 4; k++) { const t = (k + 0.5) / 4; disc(c, n * 120 + t * 120, 588 + 88 * t * (1 - t) + 8, 10, bulbs[(n * 2 + k) % 5], INK, 4) } }
+      // The station sign.
+      shape(c, null, 'M70 0V214M282 0V214', INK, 9)
+      box(c, 34, 208, 286, 92, 14, '#1f5fae', '#ffffff', 8)
+      c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = '800 58px Bricolage'; c.fillText('Marina', 177, 274)
+      c.fillStyle = '#0b4a63'; c.fillRect(0, 790, W, H - 790)
+    },
+  },
+  {
+    id: 'adire', retired: true, name: 'Adire blue', ground: '#1c2f86', text: '#ffffff', title: '#ffffff',
     message: 'Peace in your home, love at your table and good news in the new year.',
     draw(c, photo) {
       c.fillStyle = this.ground; c.fillRect(0, 0, W, H)
