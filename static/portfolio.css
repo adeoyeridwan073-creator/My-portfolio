@@ -60,6 +60,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Decorations may poke past the edge, but the page must not slide sideways */
+main {
+  overflow-x: clip;
+}
+
 img,
 svg {
   display: block;
