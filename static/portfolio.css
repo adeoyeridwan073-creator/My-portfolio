@@ -839,7 +839,7 @@ h3 {
   }
 }
 
-/* What a client said, straight under the work */
+/* A client project in one line, or his review, straight under the work */
 .review {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -852,7 +852,8 @@ h3 {
   background: var(--white);
 }
 
-.review blockquote {
+.review blockquote,
+.review-words {
   max-width: 24ch;
   font-size: clamp(28px, 3.6vw, 48px);
   font-weight: 800;
