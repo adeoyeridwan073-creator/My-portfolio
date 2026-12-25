@@ -839,6 +839,69 @@ h3 {
   }
 }
 
+/* What a client said, straight under the work */
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 28px 56px;
+  align-items: end;
+  margin-top: 24px;
+  padding: clamp(28px, 4.5vw, 56px);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.review blockquote {
+  max-width: 24ch;
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.review figcaption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.review figcaption b {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.review-photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.review-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .review {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ================= 8. SERVICES ================= */
 
 .services-grid {
