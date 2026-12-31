@@ -8,15 +8,17 @@ function count(name, visit) {
   fetch(`https://${COUNTER}.goatcounter.com/count?${new URLSearchParams({ p: name, t: name, e: visit ? '0' : '1', rnd: Math.random().toString(36).slice(2) })}`, { mode: 'no-cors', keepalive: true, referrerPolicy: 'no-referrer' }).catch(() => {})
 }
 for (const link of document.querySelectorAll('a[href*="/My-portfolio/"]')) link.addEventListener('click', () => count('went-to-portfolio'))
-const TITLES = ['Merry Christmas', 'Happy New Year 2027', 'Season’s greetings']
-// What the card says until the visitor writes their own words. Christmas cards each have their own.
+const TITLES = ['Happy New Year', 'Cheers to 2027', 'Ayo ni o']
+// What the card says until the visitor writes their own words. Each New Year card has its own.
 const WORDS = {
   [TITLES[1]]: 'May 2027 bring you peace, good health and plenty of good news.',
-  [TITLES[2]]: 'Wishing you rest, joy and time with the people you love.',
+  [TITLES[2]]: 'Ayo ni o! Joy, peace and plenty for you and your people.',
 }
 // How each greeting is written in a link, and in the WhatsApp message that carries it.
-const MARKS = ['', 'new-year:', 'season:']
-const HELLOS = ['Merry Christmas', 'Happy New Year', 'Season’s greetings']
+const MARKS = ['', 'cheers:', 'ayo:']
+const HELLOS = ['Happy New Year', 'Cheers to 2027', 'Ayo ni o']
+// Older holiday links used these marks. They still open, with the New Year greeting.
+const OLD_MARKS = ['new-year:', 'season:']
 const LIMITS = { to: 24, from: 24, message: 180 }
 const $ = (id) => document.getElementById(id)
 
@@ -45,7 +47,9 @@ function readLink(text) {
     const cut = text.indexOf('/')
     const design = text.slice(0, cut); let rest = text.slice(cut + 1)
     if (cut < 0 || !DESIGNS.some((item) => item.id === design)) return null
-    const mark = MARKS.findIndex((item) => item && rest.startsWith(item))
+    const oldMark = OLD_MARKS.find((item) => rest.startsWith(item))
+    if (oldMark) rest = rest.slice(oldMark.length)
+    const mark = oldMark ? 0 : MARKS.findIndex((item) => item && rest.startsWith(item))
     if (mark > 0) rest = rest.slice(MARKS[mark].length)
     if (rest === 'card') rest = ''
     const title = TITLES[Math.max(mark, 0)]
@@ -59,7 +63,7 @@ function decode(text) {
     const bytes = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0))
     const [design, title, to, message, from] = JSON.parse(new TextDecoder().decode(bytes))
     if (!DESIGNS.some((item) => item.id === design)) return null
-    return { design, title: TITLES[title] || TITLES[0], to: String(to).slice(0, LIMITS.to), message: String(message).slice(0, LIMITS.message), from: String(from).slice(0, LIMITS.from) }
+    return { design, title: TITLES[0], to: String(to).slice(0, LIMITS.to), message: String(message).slice(0, LIMITS.message), from: String(from).slice(0, LIMITS.from) }
   } catch { return null }
 }
 
@@ -185,12 +189,12 @@ function startMaker() {
   const canShare = !!(navigator.canShare && navigator.canShare({ files: [probe] }))
   $('share').hidden = !canShare
   $('share').onclick = async () => {
-    const file = new File([await picture()], 'christmas-card.jpg', { type: 'image/jpeg' })
+    const file = new File([await picture()], 'new-year-card.jpg', { type: 'image/jpeg' })
     try { await navigator.share({ files: [file] }); count('picture-shared') } catch (error) { if (error.name !== 'AbortError') say('Sharing did not work here. Save the picture, then send it from your photos.') }
   }
   $('save').onclick = async () => {
     const link = document.createElement('a')
-    link.href = URL.createObjectURL(await picture()); link.download = 'christmas-card.jpg'; link.click()
+    link.href = URL.createObjectURL(await picture()); link.download = 'new-year-card.jpg'; link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 5000)
     count('picture-saved')
     say('Saved. Look in your downloads or photos.')
@@ -211,7 +215,7 @@ function showReceived(data) {
   $('tell').onclick = async () => {
     const told = (text) => { $('told').textContent = text }
     if (navigator.share) {
-      try { await navigator.share({ text: 'Make a free Christmas card and send it to someone:', url: HOME }); count('page-shared'); return } catch (error) { if (error.name === 'AbortError') return }
+      try { await navigator.share({ text: 'Make a free New Year card and send it to someone:', url: HOME }); count('page-shared'); return } catch (error) { if (error.name === 'AbortError') return }
     }
     count('page-shared')
     told(await copyText(HOME) ? 'Link copied. Paste it anywhere.' : HOME)
