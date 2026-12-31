@@ -17,12 +17,19 @@ const WORDS = {
 // How each greeting is written in a link, and in the WhatsApp message that carries it.
 const MARKS = ['', 'cheers:', 'ayo:']
 const HELLOS = ['Happy New Year', 'Cheers to 2027', 'Ayo ni o']
+// Christmas links already sent keep the greeting they were written with.
+const CHRISTMAS_TITLES = ['Merry Christmas', 'Happy New Year 2027', 'Season’s greetings']
+const CHRISTMAS_MARKS = ['', 'new-year:', 'season:']
+// New Christmas shares use their own marks, so an older unmarked link still opens as Merry Christmas.
+const CHRISTMAS_SHARE_MARKS = ['hny:', 'toast:', 'joy:']
 // Older holiday links used these marks. They still open, with the New Year greeting.
 const OLD_MARKS = ['new-year:', 'season:']
+// For a short time the New Year cards used the Christmas ids. cheers: and ayo: were only written then.
+const NY_IDS = { eko: 'nye-eko', bridge: 'nye-bridge', bus: 'nye-bus', jollof: 'nye-jollof', coast: 'nye-coast', train: 'nye-train', theatre: 'nye-theatre', tree: 'nye-tree' }
 const LIMITS = { to: 24, from: 24, message: 180 }
 const $ = (id) => document.getElementById(id)
 
-const card = { design: 'eko', title: TITLES[0], to: '', from: '', message: DESIGNS[0].message }
+const card = { design: 'nye-eko', title: TITLES[0], to: '', from: '', message: DESIGNS[0].message }
 let photo = null
 let wroteOwn = false
 
@@ -39,20 +46,38 @@ function linkFor(data) {
     return !text ? '-' : text === '-' ? '%2D' : encodeURIComponent(text).replace(/[!'()*._~]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`).replace(/%20/g, '+')
   })
   if (!parts[2]) { parts.pop(); if (parts[1] === '-') { parts.pop(); if (parts[0] === '-') parts.pop() } }
-  const tail = MARKS[TITLES.indexOf(data.title)] + parts.join('/')
+  const design = DESIGNS.find((item) => item.id === data.design)
+  const marks = design && design.christmas ? CHRISTMAS_SHARE_MARKS : MARKS
+  const tail = marks[Math.max(TITLES.indexOf(data.title), 0)] + parts.join('/')
   return `${HOME}${data.design}/#${tail || 'card'}`
 }
 function readLink(text) {
   try {
     const cut = text.indexOf('/')
-    const design = text.slice(0, cut); let rest = text.slice(cut + 1)
-    if (cut < 0 || !DESIGNS.some((item) => item.id === design)) return null
-    const oldMark = OLD_MARKS.find((item) => rest.startsWith(item))
-    if (oldMark) rest = rest.slice(oldMark.length)
-    const mark = oldMark ? 0 : MARKS.findIndex((item) => item && rest.startsWith(item))
-    if (mark > 0) rest = rest.slice(MARKS[mark].length)
+    let design = text.slice(0, cut); let rest = text.slice(cut + 1)
+    if (cut < 0) return null
+    if (NY_IDS[design] && (rest.startsWith('cheers:') || rest.startsWith('ayo:'))) design = NY_IDS[design]
+    const item = DESIGNS.find((entry) => entry.id === design)
+    if (!item) return null
+    let title
+    if (item.christmas) {
+      const share = CHRISTMAS_SHARE_MARKS.findIndex((mark) => rest.startsWith(mark))
+      if (share >= 0) {
+        rest = rest.slice(CHRISTMAS_SHARE_MARKS[share].length)
+        title = TITLES[share]
+      } else {
+        const mark = CHRISTMAS_MARKS.findIndex((mark) => mark && rest.startsWith(mark))
+        if (mark > 0) rest = rest.slice(CHRISTMAS_MARKS[mark].length)
+        title = CHRISTMAS_TITLES[Math.max(mark, 0)]
+      }
+    } else {
+      const oldMark = OLD_MARKS.find((mark) => rest.startsWith(mark))
+      if (oldMark) rest = rest.slice(oldMark.length)
+      const mark = oldMark ? 0 : MARKS.findIndex((mark) => mark && rest.startsWith(mark))
+      if (mark > 0) rest = rest.slice(MARKS[mark].length)
+      title = TITLES[Math.max(mark, 0)]
+    }
     if (rest === 'card') rest = ''
-    const title = TITLES[Math.max(mark, 0)]
     const [to, from, message] = rest.split('/').map((part) => part === '-' ? '' : decodeURIComponent(part.replace(/\+/g, ' ')))
     return { design, title, to: (to || '').slice(0, LIMITS.to), from: (from || '').slice(0, LIMITS.from), message: message === undefined ? usualWords(design, title) : message.slice(0, LIMITS.message) }
   } catch { return null }
@@ -62,8 +87,11 @@ function decode(text) {
   try {
     const bytes = Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (ch) => ch.charCodeAt(0))
     const [design, title, to, message, from] = JSON.parse(new TextDecoder().decode(bytes))
-    if (!DESIGNS.some((item) => item.id === design)) return null
-    return { design, title: TITLES[0], to: String(to).slice(0, LIMITS.to), message: String(message).slice(0, LIMITS.message), from: String(from).slice(0, LIMITS.from) }
+    const item = DESIGNS.find((entry) => entry.id === design)
+    if (!item) return null
+    const saved = String(title || '')
+    const fallback = item.christmas ? CHRISTMAS_TITLES[0] : TITLES[0]
+    return { design, title: saved || fallback, to: String(to).slice(0, LIMITS.to), message: String(message).slice(0, LIMITS.message), from: String(from).slice(0, LIMITS.from) }
   } catch { return null }
 }
 
