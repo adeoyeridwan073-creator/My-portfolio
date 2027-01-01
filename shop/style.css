@@ -1080,6 +1080,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .footer-column a { color: #E5E5E5; font-size: .66rem; }
 .footer-column a:hover { color: white; }
 .footer-note p + p { margin-top: 17px; }
+.footer-legal { grid-column: 1 / -1; display: grid; gap: 4px; padding-top: 8px; color: #E5E5E5; font-size: .78rem; line-height: 1.5; }
+.footer-legal a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 .related-section { padding: 38px 0 8px; }
 .related-section .section-header { padding: 0 0 20px; }
 .related-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
